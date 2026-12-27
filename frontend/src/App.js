@@ -144,7 +144,7 @@ export default function App() {
   return (
     <div className="page">
       <header className="nav">
-        <a className="logo" href="#top">KKV</a>
+        <a className="logo" href="#top"><img loading="lazy" decoding="async" className="nav-avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /> KKV</a>
         <nav>
           <a href="#experience">💼 Experience</a>
           <a href="#projects">🛠️ Projects</a>
