@@ -218,3 +218,9 @@ html[data-theme="solarized"]{--bg:#002b36;--surface:#073642;--surface2:#0a4557;-
 html[data-theme="solarized"] body{background:#002b36;color:#eee8d5}
 html[data-theme="onedark"]{--bg:#282c34;--surface:#21252b;--surface2:#2c313a;--text:#abb2bf;--muted:#7f8796;--accent:#98c379;--accent2:#61afef;--border:#3e4451}
 html[data-theme="onedark"] body{background:#282c34;color:#abb2bf}
+/* Icon visibility on every coding theme */
+.logo-img,.socials img{background:#ffffff;border-radius:7px;padding:3px;box-sizing:content-box}
+.stats .logo-img,.card h3 .logo-img{padding:4px 6px}
+.socials a{background:var(--surface2)}
+.bar-label .logo-img{width:20px;height:20px}
+.tl-dot .logo-img{padding:5px}
