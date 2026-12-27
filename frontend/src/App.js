@@ -99,10 +99,10 @@ const profileIcons = {
 };
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "midnight");
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-v2") || "midnight");
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme", theme);
+    localStorage.setItem("portfolio-theme-v2", theme);
   }, [theme]);
   return (
     <div className="page">
@@ -137,7 +137,7 @@ export default function App() {
             <div><strong><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
             <div><strong><img className="logo-img" src={logo("leetcode")} alt="LeetCode" /> 2067</strong><span>LeetCode Knight</span></div>
             <div><strong><img className="logo-img" src={logo("github")} alt="GitHub" /> Daily</strong><span>GitHub commits</span></div>
-            <div><strong>🎓 9.01 CPI</strong><span>M.Tech CSE, IIT Patna</span></div>
+            <div><strong>🎓 9.01</strong><span>CPI, M.Tech CSE IIT Patna</span></div>
           </div>
         </section>
 

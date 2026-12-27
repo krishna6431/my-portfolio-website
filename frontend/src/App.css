@@ -140,3 +140,10 @@ p{letter-spacing:.002em}
 .nav nav{margin-left:auto}
 @media(max-width:860px){.stats div{min-height:96px;padding:18px 14px}.stats div:first-child{padding-left:14px}.tl-body{margin-left:18px}}
 @media(max-width:540px){.hero{padding:48px 0 36px}.section{padding-top:52px}.stats{padding:2px 14px}.timeline{padding-left:38px}.tl-dot{left:-38px;width:42px;height:42px}.timeline::before{left:20px}.tl-body{margin-left:14px}}
+/* Screenshot fixes */
+h2::before{content:""}
+.hero{padding:64px 0 40px}
+.stats strong{font-size:clamp(22px,2.6vw,32px);white-space:nowrap}
+.stats .logo-img{width:auto;height:26px;max-width:64px}
+.card h3 .logo-img{width:auto;height:24px;max-width:70px}
+.section{padding-top:56px}
