@@ -172,7 +172,6 @@ export default function App() {
             <a className="btn" href="/resume.html" target="_blank" rel="noreferrer">Resume</a>
             <button className="btn" onClick={() => { navigator.clipboard.writeText("vermakrish921@gmail.com"); setCopied(true); }}>{copied ? "Copied" : "Copy email"}</button>
           </div>
-          <img loading="lazy" decoding="async" className="hero-photo" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" />
           <div className="profile-groups">
             <div>
               <p className="profile-label">Coding profiles</p>
