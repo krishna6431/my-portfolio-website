@@ -134,17 +134,17 @@ export default function App() {
             <a className="btn" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
           <div className="socials">
-            <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img src={logo("github")} alt="GitHub" /></a>
-            <a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src={logo("linkedin")} alt="LinkedIn" /></a>
-            <a href="https://leetcode.com/krishna6431" target="_blank" rel="noreferrer" aria-label="LeetCode"><img src={logo("leetcode")} alt="LeetCode" /></a>
-            <a href="https://www.codechef.com/users/krishna6431" target="_blank" rel="noreferrer" aria-label="CodeChef"><img src={logo("codechef")} alt="CodeChef" /></a>
-            <a href="https://codeforces.com/profile/krishna6431" target="_blank" rel="noreferrer" aria-label="Codeforces"><img src={logo("codeforces")} alt="Codeforces" /></a>
-            <a href="https://x.com/krishna6431" target="_blank" rel="noreferrer" aria-label="X"><img src={logo("x")} alt="X" /></a>
+            <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img loading="lazy" decoding="async" src={logo("github")} alt="GitHub" /></a>
+            <a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img loading="lazy" decoding="async" src={logo("linkedin")} alt="LinkedIn" /></a>
+            <a href="https://leetcode.com/krishna6431" target="_blank" rel="noreferrer" aria-label="LeetCode"><img loading="lazy" decoding="async" src={logo("leetcode")} alt="LeetCode" /></a>
+            <a href="https://www.codechef.com/users/krishna6431" target="_blank" rel="noreferrer" aria-label="CodeChef"><img loading="lazy" decoding="async" src={logo("codechef")} alt="CodeChef" /></a>
+            <a href="https://codeforces.com/profile/krishna6431" target="_blank" rel="noreferrer" aria-label="Codeforces"><img loading="lazy" decoding="async" src={logo("codeforces")} alt="Codeforces" /></a>
+            <a href="https://x.com/krishna6431" target="_blank" rel="noreferrer" aria-label="X"><img loading="lazy" decoding="async" src={logo("x")} alt="X" /></a>
           </div>
           <div className="stats">
-            <div><strong><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
-            <div><strong><img className="logo-img" src={logo("leetcode")} alt="LeetCode" /> 2067</strong><span>LeetCode Knight</span></div>
-            <div><strong><img className="logo-img" src={logo("github")} alt="GitHub" /> Daily</strong><span>GitHub commits</span></div>
+            <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
+            <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("leetcode")} alt="LeetCode" /> 2067</strong><span>LeetCode Knight</span></div>
+            <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("github")} alt="GitHub" /> Daily</strong><span>GitHub commits</span></div>
             <div><strong>🎓 9.01</strong><span>CPI, M.Tech CSE IIT Patna</span></div>
           </div>
         </section>
@@ -153,7 +153,7 @@ export default function App() {
           <h2>Where I have worked</h2>
           <article className="card">
             <div className="card-head">
-              <h3><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Software Development Engineer - Amazon</h3>
+              <h3><img loading="lazy" decoding="async" className="logo-img" src={logo("amazon")} alt="Amazon" /> Software Development Engineer - Amazon</h3>
               <span>Apr 2025 – Present · Gurugram</span>
             </div>
             <p>
@@ -166,7 +166,7 @@ export default function App() {
           </article>
           <article className="card">
             <div className="card-head">
-              <h3><img className="logo-img" src={logo("hdfcbank")} alt="HDFC Bank" /> Senior Software Engineer - FYNDNA Tech Corp</h3>
+              <h3><img loading="lazy" decoding="async" className="logo-img" src={logo("hdfcbank")} alt="HDFC Bank" /> Senior Software Engineer - FYNDNA Tech Corp</h3>
               <span>Jul 2024 – Mar 2025 · Pune</span>
             </div>
             <p>
@@ -195,7 +195,7 @@ export default function App() {
           <div className="timeline">
             {timeline.map((item) => (
               <div className="tl-item" key={item.title}>
-                <div className="tl-dot"><img className="logo-img" src={logo(item.icon)} alt="" /></div>
+                <div className="tl-dot"><img loading="lazy" decoding="async" className="logo-img" src={logo(item.icon)} alt="" /></div>
                 <div className="tl-body">
                   <span className="tl-year">{item.year}</span>
                   <h3>{item.title}</h3>
@@ -231,7 +231,7 @@ export default function App() {
           <div className="bars">
             {skills.map((s) => (
               <div className="bar-row" key={s.name}>
-                <div className="bar-label"><span><img className="logo-img small" src={logo(skillIcons[s.name] || "code")} alt="" /> {s.name}</span><span>{s.level}%</span></div>
+                <div className="bar-label"><span><img loading="lazy" decoding="async" className="logo-img small" src={logo(skillIcons[s.name] || "code")} alt="" /> {s.name}</span><span>{s.level}%</span></div>
                 <div className="bar-track"><div className="bar-fill" style={{ width: s.level + "%" }} /></div>
               </div>
             ))}
@@ -240,7 +240,7 @@ export default function App() {
           <div className="grid">
             {profiles.map((p) => (
               <article className="card" key={p.name}>
-                <h3><img className="logo-img" src={logo(profileIcons[p.name] || "code")} alt={p.name} /> {p.name}</h3>
+                <h3><img loading="lazy" decoding="async" className="logo-img" src={logo(profileIcons[p.name] || "code")} alt={p.name} /> {p.name}</h3>
                 <p>{p.detail}</p>
               </article>
             ))}
@@ -251,7 +251,7 @@ export default function App() {
           <h2>Let us build something great</h2>
           <p>Open to SDE2 roles and good conversations on backend systems, system design and building products. Fastest reply on LinkedIn.</p>
           <div className="cta">
-            <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer"><img className="logo-img small" src={logo("linkedin")} alt="" /> LinkedIn</a>
+            <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" className="logo-img small" src={logo("linkedin")} alt="" /> LinkedIn</a>
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
             <a className="btn" href="https://dukaan-os-ochre.vercel.app/" target="_blank" rel="noreferrer">DukaanOS live</a>
           </div>
