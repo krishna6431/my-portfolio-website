@@ -80,9 +80,9 @@ const projects = [
 
 const profiles = [
   { name: "LeetCode", detail: "Knight · Rated 2067", stats: "https://leetcard.jacoblin.cool/krishna_6431?theme=dark&font=JetBrains%20Mono&ext=heatmap" },
-  { name: "CodeChef", detail: "4 star · Rated 1851", stats: "https://codechef-readme-stats.vercel.app/api?username=krishna_6431&theme=dark" },
-  { name: "Codeforces", detail: "Specialist · Rated 1577", stats: "https://codeforces-readme-stats.vercel.app/api/card?username=krishna_6431&theme=dark" },
-  { name: "GeeksforGeeks", detail: "Institute rank #1", stats: "https://geeks-for-geeks-stats-card.vercel.app/?username=krishna_6431&theme=dark" },
+  { name: "CodeChef", detail: "4 star · Rated 1851", stats: "https://codechef-readme-stats.vercel.app/api?username=mr_krishna&theme=dark" },
+  { name: "Codeforces", detail: "Specialist · Rated 1577", stats: "https://codeforces-readme-stats.vercel.app/api/card?username=mr_krishna&theme=dark" },
+  { name: "GeeksforGeeks", detail: "Institute rank #1", stats: "https://geeks-for-geeks-stats-card.vercel.app/?username=mr_krishna&theme=dark" },
   { name: "DSA", detail: "3000+ problems solved across platforms" },
   { name: "TCS CodeVita 2024", detail: "Rank 112 in Round 1 · Rank 409 in Round 2" },
   { name: "GATE CS", detail: "98.5 percentile in 2022 · 97 percentile in 2021" },
@@ -187,8 +187,8 @@ export default function App() {
               <div className="socials">
                 <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img loading="lazy" decoding="async" src={logo("github")} alt="GitHub" /></a>
                 <a href="https://leetcode.com/u/krishna_6431" target="_blank" rel="noreferrer" aria-label="LeetCode"><img loading="lazy" decoding="async" src={logo("leetcode")} alt="LeetCode" /></a>
-                <a href="https://www.codechef.com/users/krishna_6431" target="_blank" rel="noreferrer" aria-label="CodeChef"><img loading="lazy" decoding="async" src={logo("codechef")} alt="CodeChef" /></a>
-                <a href="https://codeforces.com/profile/krishna_6431" target="_blank" rel="noreferrer" aria-label="Codeforces"><img loading="lazy" decoding="async" src={logo("codeforces")} alt="Codeforces" /></a>
+                <a href="https://www.codechef.com/users/mr_krishna" target="_blank" rel="noreferrer" aria-label="CodeChef"><img loading="lazy" decoding="async" src={logo("codechef")} alt="CodeChef" /></a>
+                <a href="https://codeforces.com/profile/mr_krishna" target="_blank" rel="noreferrer" aria-label="Codeforces"><img loading="lazy" decoding="async" src={logo("codeforces")} alt="Codeforces" /></a>
               </div>
             </div>
             <div>
