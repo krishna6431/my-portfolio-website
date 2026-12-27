@@ -80,7 +80,7 @@ const projects = [
 
 const profiles = [
   { name: "LeetCode", detail: "Knight · Rated 2067", stats: "https://leetcard.jacoblin.cool/krishna_6431?theme=dark&font=JetBrains%20Mono&ext=heatmap" },
-  { name: "CodeChef", detail: "4 star · Rated 1851" },
+  { name: "CodeChef", detail: "4 star · Rated 1851", stats: "/codechef-card.svg" },
   { name: "Codeforces", detail: "Specialist · Rated 1577", stats: "https://codeforces-readme-stats.vercel.app/api/card?username=mr_krishna&theme=dark" },
   { name: "GeeksforGeeks", detail: "Institute rank #1", stats: "https://geeks-for-geeks-stats-card.vercel.app/?username=krishna_6431&theme=dark" },
   { name: "DSA", detail: "3000+ problems solved across platforms" },
