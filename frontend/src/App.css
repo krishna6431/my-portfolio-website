@@ -299,3 +299,19 @@ img[alt="IIT Patna"]{height:26px!important;max-width:44px!important}
 .grid .card::before{content:"● ● ●";position:absolute;top:10px;left:14px;font-size:11px;letter-spacing:3px;color:#f85149;text-shadow:16px 0 #d29922,32px 0 #3fb950}
 .grid .card::before{content:"";width:11px;height:11px;border-radius:50%;background:#f85149;box-shadow:18px 0 #d29922,36px 0 #3fb950;text-shadow:none}
 .side-slider a.active .side-dot{background:#3fb950!important;box-shadow:0 0 14px #3fb950}
+@media(max-width:760px){
+  .nav{flex-wrap:wrap;gap:10px;padding:12px 16px}
+  .nav-links{order:3;width:100%;overflow-x:auto;white-space:nowrap;padding-bottom:6px}
+  .hero,.section{padding:28px 18px}
+  h1{font-size:36px!important;line-height:1.15}
+  h2{font-size:24px!important}
+  .grid{grid-template-columns:1fr!important}
+  .stats{grid-template-columns:1fr 1fr!important}
+  .side-slider{right:6px;padding:12px 7px;gap:13px}
+  .side-slider a.active .side-label{display:none!important}
+  .terminal{overflow-x:auto}
+  .bar-label{flex-wrap:wrap;gap:6px}
+  .ascii-bar{font-size:13px}
+  .grid .card .streak{height:220px!important}
+  img{max-width:100%}
+}
