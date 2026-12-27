@@ -338,48 +338,6 @@ $ ./contact --via linkedin`}</pre>
           </div>
         </section>
 
-        <section className="section">
-          <h2>GitHub contributions</h2>
-          <img loading="lazy" decoding="async" className="streak" src="https://ghchart.rshah.org/3fb950/krishna6431" alt="GitHub contribution graph" />
-          <h2 className="subhead">LeetCode stats</h2>
-          <img loading="lazy" decoding="async" className="streak" src="https://leetcard.jacoblin.cool/krishna6431?theme=dark&font=JetBrains%20Mono" alt="LeetCode stats" />
-          <h2 className="subhead">Experience as git log</h2>
-          <div className="terminal"><pre>{`$ git log --oneline career
-a1b2c3d (HEAD -> main) SDE @ Amazon, ShipTech (2025 - Present)
-e4f5g6h Senior Software Engineer @ FYNDNA, HDFC onboarding (2024 - 2025)
-i7j8k9l M.Tech CSE @ IIT Patna, CPI 9.01 (2022 - 2024)
-m0n1o2p B.Tech CSE @ AKTU, CGPA 8.8 (2018 - 2022)`}</pre></div>
-          <h2 className="subhead">Tech stack as package.json</h2>
-          <div className="terminal"><pre>{`{
-  "name": "krishna-kant-verma",
-  "dependencies": {
-    "java": "expert", "spring-boot": "expert",
-    "aws": "advanced", "kafka": "advanced",
-    "kubernetes": "advanced", "postgresql": "advanced",
-    "react": "advanced", "nextjs": "advanced",
-    "system-design": "advanced", "dsa": "knight-2067"
-  }
-}`}</pre></div>
-        </section>
-
-        <section className="section">
-          <h2>API playground</h2>
-          <div className="terminal"><pre id="api-output">{`GET https://dukaanos-backend-qnjz.onrender.com/api/health
-Click the button to call it live.`}</pre></div>
-          <button className="btn primary" style={{marginTop:16}} onClick={async () => { const el = document.getElementById("api-output"); el.textContent = "Calling API..."; try { const r = await fetch("https://dukaanos-backend-qnjz.onrender.com/api/health"); el.textContent = JSON.stringify(await r.json(), null, 2); } catch (e) { el.textContent = "Backend waking up, try again in a minute."; } }}>Call DukaanOS health API</button>
-          <h2 className="subhead">Code I write</h2>
-          <div className="terminal"><pre>{`// Money is never a float
-public record BillLine(String sku, String name, long pricePaise, int qty) {
-    public long totalPaise() { return pricePaise * qty; }
-}
-
-// Atomic stock adjustment - no overselling
-products.compute(sku, (k, p) -> {
-    if (p.stock() + delta < 0) throw new InsufficientStockException(sku);
-    return p.withStock(p.stock() + delta);
-});`}</pre></div>
-        </section>
-
         <section id="contact" className="section contact">
           <h2>Let us build something great</h2>
           <p>Open to senior backend engineering opportunities and conversations on system design and product engineering. Fastest reply on LinkedIn.</p>
