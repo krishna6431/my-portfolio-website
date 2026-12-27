@@ -111,7 +111,7 @@ export default function App() {
     let i = 0;
     const type = setInterval(() => { i += 1; setTyped(word.slice(0, i)); if (i >= word.length) clearInterval(type); }, 55);
     const next = setTimeout(() => setRoleIndex((roleIndex + 1) % roles.length), 2600);
-    return () => { clearInterval(type); clearTimeout(next); };
+    return (<><canvas id="code-rain" aria-hidden="true" />) => { clearInterval(type); clearTimeout(next); };
   }, [roleIndex]);
   const [termLines, setTermLines] = useState(["Type 'help' and press Enter"]);
   const [termInput, setTermInput] = useState("");
@@ -135,6 +135,7 @@ export default function App() {
   const [palette, setPalette] = useState(false);
   const [copied, setCopied] = useState(false);
   const [hirePopup, setHirePopup] = useState(false);
+  useEffect(()=>{ const c=document.getElementById("code-rain"); if(!c) return; const ctx=c.getContext("2d"); let w,h,cols,drops; const chars="01{}[]();=<>+*#$"; const resize=()=>{w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/22);drops=Array(cols).fill(0).map(()=>Math.random()*h/22)}; resize(); addEventListener("resize",resize); const iv=setInterval(()=>{ctx.fillStyle="rgba(13,17,23,0.12)";ctx.fillRect(0,0,w,h);ctx.fillStyle="rgba(63,185,80,0.35)";ctx.font="15px monospace";drops.forEach((y,i)=>{ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*22,y*22);drops[i]=y*22>h&&Math.random()>0.98?0:y+1})},70); return ()=>{clearInterval(iv);removeEventListener("resize",resize)} },[]);
   useEffect(()=>{ if(sessionStorage.getItem("hire-popup")) return; const tm=setTimeout(()=>setHirePopup(false),800); return ()=>clearTimeout(tm); },[]);
   const [activeSection, setActiveSection] = useState("top");
   useEffect(() => {
@@ -393,5 +394,5 @@ $ ./contact --via linkedin`}</pre>
       )}
       <footer>Krishna Kant Verma · Software Engineer @ Amazon · Built with React, deployed on Vercel</footer>
     </div>
-  );
+  </>);
 }
