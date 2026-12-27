@@ -129,9 +129,7 @@ export default function App() {
   };
   const [palette, setPalette] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [dukaanStatus, setDukaanStatus] = useState("checking");
   useEffect(() => {
-    fetch("https://dukaanos-backend-qnjz.onrender.com/api/health").then(r => r.json()).then(d => setDukaanStatus(d.status === "UP" ? "live" : "down")).catch(() => setDukaanStatus("waking"));
     const onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(v => !v); } };
     window.addEventListener("keydown", onKey);
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); }), { threshold: 0.12 });
@@ -163,7 +161,7 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <p className="eyebrow">{typed}<span className="cursor">|</span></p>
-          <div className="hero-top"><img loading="lazy" decoding="async" className="avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /><span className={"status-dot " + dukaanStatus} /> DukaanOS backend: {dukaanStatus}</div>
+          <div className="hero-top"><img loading="lazy" decoding="async" className="avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /></div>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
             Backend engineer at Amazon. I design and build systems that stay reliable at scale, with a focus on microservices, system design and product engineering.
