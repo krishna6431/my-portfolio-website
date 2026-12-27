@@ -224,3 +224,6 @@ html[data-theme="onedark"] body{background:#282c34;color:#abb2bf}
 .socials a{background:var(--surface2)}
 .bar-label .logo-img{width:20px;height:20px}
 .tl-dot .logo-img{padding:5px}
+.hero{position:relative}
+.hero-photo{position:absolute;right:0;top:72px;width:230px;height:230px;object-fit:cover;border-radius:28px;border:3px solid var(--accent);box-shadow:0 28px 70px rgba(0,0,0,.5);background:var(--surface)}
+@media(max-width:900px){.hero-photo{position:static;width:150px;height:150px;margin-top:30px}}

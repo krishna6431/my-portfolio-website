@@ -161,7 +161,6 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <p className="eyebrow">{typed}<span className="cursor">|</span></p>
-          <div className="hero-top"><img loading="lazy" decoding="async" className="avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /></div>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
             Backend engineer at Amazon. I design and build systems that stay reliable at scale, with a focus on microservices, system design and product engineering.
@@ -173,6 +172,7 @@ export default function App() {
             <a className="btn" href="/resume.html" target="_blank" rel="noreferrer">Resume</a>
             <button className="btn" onClick={() => { navigator.clipboard.writeText("vermakrish921@gmail.com"); setCopied(true); }}>{copied ? "Copied" : "Copy email"}</button>
           </div>
+          <img loading="lazy" decoding="async" className="hero-photo" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" />
           <div className="socials">
             <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img loading="lazy" decoding="async" src={logo("github")} alt="GitHub" /></a>
             <a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img loading="lazy" decoding="async" src={logo("linkedin")} alt="LinkedIn" /></a>
