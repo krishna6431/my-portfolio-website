@@ -6,7 +6,7 @@ button.secondary{background:#21262d;color:#e6edf3;border:1px solid #30363d}
 input{width:100%;box-sizing:border-box;background:#010409;border:1px solid #30363d;border-radius:8px;padding:14px;color:#e6edf3;font:inherit;margin-top:12px}
 #target{color:#58a6ff;font-size:18px}.muted{color:#8b949e}.score{background:#010409;border:1px solid #3fb950;border-radius:12px;padding:18px;margin-top:16px;white-space:pre-wrap}
 .correct{color:#3fb950}.wrong{color:#f85149}
-html{scroll-behavior:smooth}.card{scroll-margin-top:80px}nav a{border:1px solid #30363d;border-radius:999px;padding:7px 13px;text-decoration:none}nav a:hover{border-color:#3fb950}</style></head><body>
+html{scroll-behavior:smooth}.card{scroll-margin-top:80px}nav a{border:1px solid #30363d;border-radius:999px;padding:7px 13px;text-decoration:none}nav a:hover{border-color:#3fb950}</style><style>#code-rain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}body>*:not(#code-rain){position:relative;z-index:1}</style></head><body><canvas id="code-rain" aria-hidden="true"></canvas>
 <p><a href="/">← back to portfolio</a></p><h1>playground</h1><p class="muted">Typing test, DSA quiz and puzzles. Score card after every game.</p>
 
 <nav style="position:sticky;top:0;background:#0d1117ee;backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid #30363d;z-index:10;display:flex;gap:10px;flex-wrap:wrap">
@@ -113,4 +113,4 @@ document.getElementById("typed").addEventListener("keydown",function(e){
   if(e.key==="Enter"){const before=this.value.slice(0,this.selectionStart);const lastLine=before.split("\n").pop();const indent=(lastLine.match(/^\s*/) || [""])[0];const extra=lastLine.trim().endsWith("{")?"    ":"";setTimeout(()=>{const s=this.selectionStart;this.setRangeText(indent+extra,s,s,"end");},0);}
 });
 </script>
-</body></html>
+<script>(function(){var c=document.getElementById("code-rain");if(!c)return;var ctx=c.getContext("2d"),w,h,cols,drops,chars="01{}[]();=<>+*#$";function resize(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/22);drops=Array(cols).fill(0).map(function(){return Math.random()*h/22})}resize();addEventListener("resize",resize);setInterval(function(){ctx.fillStyle="rgba(13,17,23,0.12)";ctx.fillRect(0,0,w,h);ctx.fillStyle="rgba(63,185,80,0.35)";ctx.font="15px monospace";drops.forEach(function(y,i){ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*22,y*22);drops[i]=y*22>h&&Math.random()>0.98?0:y+1})},70)})();</script></body></html>
