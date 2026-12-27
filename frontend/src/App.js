@@ -2,10 +2,11 @@ import React from "react";
 import "./App.css";
 
 const skills = [
-  "Java", "Spring Boot", "System Design", "Data Structures & Algorithms",
-  "Next.js", "React", "TypeScript", "Node.js",
-  "PostgreSQL", "Redis", "Docker", "AWS",
-  "REST APIs", "Microservices", "CI/CD", "Git",
+  "Java", "Spring Boot", "Microservices", "System Design",
+  "AWS", "Kafka", "Kubernetes", "Temporal",
+  "YugabyteDB", "PostgreSQL", "MongoDB", "MySQL",
+  "React", "Next.js", "Node.js", "Express",
+  "C++", "Python", "SQL", "Docker", "Dapr", "GCP",
 ];
 
 const projects = [
@@ -19,6 +20,14 @@ const projects = [
     code: "https://github.com/krishna6431/DukaanOS",
   },
   {
+    name: "Stop-N-Rest",
+    tag: "Microservices · Hotel booking",
+    description:
+      "Microservices-based hotel room booking system with a robust Spring Boot backend API for search, booking and room management.",
+    stack: ["Java", "Spring Boot", "Microservices"],
+    code: "https://github.com/krishna6431",
+  },
+  {
     name: "Algorithm Visualizer",
     tag: "Interactive learning",
     description:
@@ -28,10 +37,10 @@ const projects = [
     code: "https://github.com/krishna6431",
   },
   {
-    name: "School ERP System",
+    name: "CampusVue — College ERP",
     tag: "Full-stack",
     description:
-      "End-to-end school management system covering students, staff and administration workflows with role-based access.",
+      "MERN-based college ERP simplifying academic and administrative management for students, staff and administration.",
     stack: ["React", "Express", "MongoDB", "Node.js"],
     code: "https://github.com/krishna6431",
   },
@@ -39,17 +48,20 @@ const projects = [
     name: "Dynamic Knowledge Graph Alignment",
     tag: "Research · AI/ML",
     description:
-      "Graph Neural Network approach to aligning dynamic knowledge graphs, built during my M.Tech research at IIT Patna.",
+      "Improved evolving knowledge graph alignment with GNN techniques, raising F1 score from 0.70 to 0.72 and surpassing state-of-the-art models. M.Tech research at IIT Patna.",
     stack: ["PyTorch", "GNN", "GCN", "Python"],
     code: "https://github.com/krishna6431",
   },
 ];
 
 const profiles = [
-  { name: "LeetCode", detail: "Rated 2000+ · 850+ problems" },
-  { name: "CodeChef", detail: "1760+ · 3 star" },
-  { name: "Codeforces", detail: "1487 · Specialist" },
-  { name: "GeeksforGeeks", detail: "Institute rank #1 · 1000+ problems" },
+  { name: "LeetCode", detail: "Knight · Rated 2067" },
+  { name: "CodeChef", detail: "4 star · Rated 1851" },
+  { name: "Codeforces", detail: "Specialist · Rated 1577" },
+  { name: "GeeksforGeeks", detail: "Institute rank #1" },
+  { name: "DSA", detail: "3000+ problems solved across platforms" },
+  { name: "TCS CodeVita 2024", detail: "Rank 112 in Round 1 · Rank 409 in Round 2" },
+  { name: "GATE CS", detail: "98.5 percentile in 2022 · 97 percentile in 2021" },
 ];
 
 export default function App() {
@@ -80,9 +92,9 @@ export default function App() {
           </div>
           <div className="stats">
             <div><strong>Amazon</strong><span>Software Engineer</span></div>
-            <div><strong>2000+</strong><span>LeetCode rating</span></div>
+            <div><strong>2067</strong><span>LeetCode Knight</span></div>
             <div><strong>Daily</strong><span>GitHub commits</span></div>
-            <div><strong>IIT Patna</strong><span>M.Tech CSE</span></div>
+            <div><strong>9.01 CPI</strong><span>M.Tech CSE, IIT Patna</span></div>
           </div>
         </section>
 
@@ -90,24 +102,39 @@ export default function App() {
           <h2>Experience</h2>
           <article className="card">
             <div className="card-head">
-              <h3>Software Engineer — Amazon</h3>
-              <span>Gurugram, India</span>
+              <h3>Software Development Engineer — Amazon</h3>
+              <span>Apr 2025 – Present · Gurugram</span>
             </div>
             <p>
-              Building and operating production software at Amazon scale:
-              backend services, APIs, and the engineering practices that keep
-              them reliable — design reviews, testing, observability and
-              incremental delivery.
+              Lifecycle Management team within ShipTech, focusing on Deviation
+              Management: identifying and addressing deviations reactively and
+              proactively across Amazon systems to ensure stability and
+              operational excellence throughout product lifecycles.
             </p>
+            <ul className="chips"><li>Java</li><li>Spring Boot</li><li>AWS</li><li>Microservices</li></ul>
           </article>
           <article className="card">
             <div className="card-head">
-              <h3>M.Tech, Computer Science — IIT Patna</h3>
-              <span>Research in AI/ML</span>
+              <h3>Senior Software Engineer — FYNDNA Tech Corp</h3>
+              <span>Jul 2024 – Mar 2025 · Pune</span>
             </div>
             <p>
-              Research on graph neural networks and knowledge graph alignment,
-              alongside competitive programming and full-stack development.
+              Originations team building customer onboarding for HDFC Bank.
+              Architected and developed the Credit Card against Fixed Deposit
+              flow from the ground up, with cloud-based, seamlessly integrated
+              modules optimised for efficiency, automation and upfront validation.
+            </p>
+            <ul className="chips"><li>Java</li><li>Spring Boot</li><li>YugabyteDB</li><li>Temporal</li><li>Kafka</li><li>Kubernetes</li></ul>
+          </article>
+          <article className="card">
+            <div className="card-head">
+              <h3>Education</h3>
+              <span>IIT Patna</span>
+            </div>
+            <p>
+              M.Tech in Computer Science and Engineering, IIT Patna (2022–2024),
+              CPI 9.01/10. B.Tech in Computer Science and Engineering, AKTU
+              Lucknow (2018–2022), CGPA 8.8/10.
             </p>
           </article>
         </section>
