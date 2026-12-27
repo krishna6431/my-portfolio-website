@@ -170,7 +170,7 @@ export default function App() {
           <p className="eyebrow">{typed}<span className="cursor">|</span></p>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
-            Backend engineer at Amazon. I design and build systems that stay reliable at scale, with a focus on microservices, system design and product engineering.
+            Software Engineer at Amazon. I design and build systems that stay reliable at scale, with a focus on microservices, system design and product engineering.
           </p>
           <div className="cta">
             <a className="btn primary" href="#projects">See my work</a>
