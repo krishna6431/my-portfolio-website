@@ -149,10 +149,10 @@ export default function App() {
       <header className="nav">
         <a className="logo" href="#top"><img loading="lazy" decoding="async" className="nav-avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /> KKV</a>
         <nav>
-          <a href="#experience">💼 Experience</a>
-          <a href="#projects">🛠️ Projects</a>
-          <a href="#skills">⚡ Skills</a>
-          <a href="#contact">✉️ Contact</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
         </nav>
         <div className="themes">
           {themes.map((th) => (
@@ -211,7 +211,7 @@ $ ./contact --via linkedin`}</pre>
             <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
             <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("leetcode")} alt="LeetCode" /> 2067</strong><span>LeetCode Knight</span></div>
             <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("github")} alt="GitHub" /> Open Source</strong><span>Projects on GitHub</span></div>
-            <div><strong>🎓 9.01</strong><span>CPI, M.Tech CSE IIT Patna</span></div>
+            <div><strong>9.01</strong><span>CPI, M.Tech CSE IIT Patna</span></div>
           </div>
         </section>
 
@@ -319,7 +319,7 @@ $ ./contact --via linkedin`}</pre>
           <h2 className="subhead">Achievements wall</h2>
           <div className="grid">
             {["GATE CS 98.5 percentile (2022)","TCS CodeVita rank 112 / 409 (2024)","Hacktoberfest selected twice","HackerRank DSA Intermediate","Google Kickstart + Meta HackerCup","MHRD appreciation letter"].map(a => (
-              <article className="card" key={a}><h3>🏅 {a}</h3></article>
+              <article className="card" key={a}><h3>{a}</h3></article>
             ))}
           </div>
         </section>
@@ -327,7 +327,7 @@ $ ./contact --via linkedin`}</pre>
         <section className="section">
           <h2>Certifications</h2>
           <div className="grid">
-            {["HackerRank DSA Intermediate","University of Michigan Python Specialization","Google Kickstart","Meta Hacker Cup"].map(c => <article className="card tilt" key={c}><h3>🎖️ {c}</h3></article>)}
+            {["HackerRank DSA Intermediate","University of Michigan Python Specialization","Google Kickstart","Meta Hacker Cup"].map(c => <article className="card tilt" key={c}><h3>{c}</h3></article>)}
           </div>
           <h2 className="subhead">Recommendations</h2>
           <div className="grid">
