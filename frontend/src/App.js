@@ -153,7 +153,7 @@ export default function App() {
     <div className="page">
       <div className="scroll-progress" />
       <header className="nav">
-        <a className="logo" href="#top"><img loading="lazy" decoding="async" className="nav-avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /> krishatiitp</a>
+        <a className="logo" href="#top"><img loading="lazy" decoding="async" className="nav-avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /> krish@iitp</a>
         <nav>
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
