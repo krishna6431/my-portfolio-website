@@ -9,10 +9,11 @@ const logoOverrides = {
 };
 const logo = (slug) => logoOverrides[slug] || `https://cdn.simpleicons.org/${slug}`;
 const themes = [
-  { id: "midnight", label: "Midnight", color: "#ff6b35" },
-  { id: "light", label: "Light", color: "#faf7f0" },
-  { id: "ocean", label: "Ocean", color: "#22d3ee" },
-  { id: "sunset", label: "Sunset", color: "#fb7185" },
+  { id: "midnight", label: "GitHub Dark", color: "#3fb950" },
+  { id: "dracula", label: "Dracula", color: "#bd93f9" },
+  { id: "monokai", label: "Monokai", color: "#a6e22e" },
+  { id: "solarized", label: "Solarized", color: "#268bd2" },
+  { id: "onedark", label: "One Dark", color: "#61afef" },
 ];
 
 const skills = [
@@ -137,10 +138,10 @@ export default function App() {
     document.querySelectorAll(".section,.card").forEach(el => { el.classList.add("reveal"); io.observe(el); });
     return () => { window.removeEventListener("keydown", onKey); io.disconnect(); };
   }, []);
-  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-v2") || "midnight");
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-v3") || "midnight");
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("portfolio-theme-v2", theme);
+    localStorage.setItem("portfolio-theme-v3", theme);
   }, [theme]);
   return (
     <div className="page">
