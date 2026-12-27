@@ -154,3 +154,7 @@ h2::before{content:""}
 .tl-dot{background:var(--surface);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 14%,transparent)}
 .tl-dot .logo-img{width:auto;height:24px;max-width:34px;margin:0}
 .tl-item{padding-bottom:22px}
+.socials{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.socials a{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--text) 16%,transparent);background:color-mix(in srgb,var(--surface) 58%,transparent);backdrop-filter:blur(14px);transition:.2s}
+.socials a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.socials img{width:22px;height:22px;object-fit:contain}

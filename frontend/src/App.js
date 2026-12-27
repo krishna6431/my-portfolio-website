@@ -133,6 +133,14 @@ export default function App() {
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
             <a className="btn" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
+          <div className="socials">
+            <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img src={logo("github")} alt="GitHub" /></a>
+            <a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img src={logo("linkedin")} alt="LinkedIn" /></a>
+            <a href="https://leetcode.com/krishna6431" target="_blank" rel="noreferrer" aria-label="LeetCode"><img src={logo("leetcode")} alt="LeetCode" /></a>
+            <a href="https://www.codechef.com/users/krishna6431" target="_blank" rel="noreferrer" aria-label="CodeChef"><img src={logo("codechef")} alt="CodeChef" /></a>
+            <a href="https://codeforces.com/profile/krishna6431" target="_blank" rel="noreferrer" aria-label="Codeforces"><img src={logo("codeforces")} alt="Codeforces" /></a>
+            <a href="https://x.com/krishna6431" target="_blank" rel="noreferrer" aria-label="X"><img src={logo("x")} alt="X" /></a>
+          </div>
           <div className="stats">
             <div><strong><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
             <div><strong><img className="logo-img" src={logo("leetcode")} alt="LeetCode" /> 2067</strong><span>LeetCode Knight</span></div>
