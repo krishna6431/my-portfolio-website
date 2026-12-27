@@ -264,3 +264,4 @@ img[alt="IIT Patna"],.tl-dot img[src*="iitp-logo"]{border-radius:0!important;wid
 .skill-group{margin-bottom:26px}
 .skill-group-title{color:var(--accent);font-size:16px;margin:0 0 14px}
 .ascii-bar{color:var(--accent);letter-spacing:1px}
+.grid .card .streak{height:auto;object-fit:fill}

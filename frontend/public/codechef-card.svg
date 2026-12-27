@@ -1,7 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="150" viewBox="0 0 420 150">
-<rect width="420" height="150" rx="14" fill="#161b22" stroke="#30363d"/>
-<text x="24" y="42" font-family="monospace" font-size="20" font-weight="700" fill="#e6edf3">CodeChef - mr_krishna</text>
-<text x="24" y="78" font-family="monospace" font-size="17" fill="#3fb950">★★★★ 4 star</text>
-<text x="24" y="108" font-family="monospace" font-size="17" fill="#8b949e">Rating: 1851</text>
-<text x="250" y="108" font-family="monospace" font-size="15" fill="#58a6ff">codechef.com</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="260" viewBox="0 0 500 260">
+<rect width="500" height="260" fill="#0d1117"/>
+<text x="28" y="44" font-family="monospace" font-size="22" font-weight="700" fill="#e6edf3">mr_krishna</text>
+<text x="400" y="44" font-family="monospace" font-size="16" fill="#8b949e">CodeChef</text>
+<circle cx="88" cy="128" r="48" fill="none" stroke="#30363d" stroke-width="10"/>
+<circle cx="88" cy="128" r="48" fill="none" stroke="#3fb950" stroke-width="10" stroke-dasharray="220 302" transform="rotate(-90 88 128)"/>
+<text x="88" y="122" font-family="monospace" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="middle">1851</text>
+<text x="88" y="146" font-family="monospace" font-size="13" fill="#8b949e" text-anchor="middle">Rating</text>
+<text x="170" y="92" font-family="monospace" font-size="17" fill="#3fb950">★★★★ 4 star</text>
+<text x="170" y="126" font-family="monospace" font-size="16" fill="#e6edf3">Division: Div 2</text>
+<text x="170" y="156" font-family="monospace" font-size="16" fill="#e6edf3">Global Rank: -</text>
+<line x1="28" y1="205" x2="472" y2="205" stroke="#30363d"/>
+<text x="28" y="232" font-family="monospace" font-size="14" fill="#8b949e">Problems Solved</text>
+<text x="200" y="232" font-family="monospace" font-size="14" fill="#8b949e">Contests</text>
+<text x="350" y="232" font-family="monospace" font-size="14" fill="#8b949e">Stars</text>
+<text x="28" y="252" font-family="monospace" font-size="18" font-weight="700" fill="#e6edf3">-</text>
+<text x="200" y="252" font-family="monospace" font-size="18" font-weight="700" fill="#e6edf3">-</text>
+<text x="350" y="252" font-family="monospace" font-size="18" font-weight="700" fill="#3fb950">4</text>
 </svg>
