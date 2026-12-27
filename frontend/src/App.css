@@ -243,3 +243,6 @@ html[data-theme="onedark"] body{background:#282c34;color:#abb2bf}
 .status-right{margin-left:auto}
 body{padding-bottom:34px}
 .status-bar{position:fixed!important;left:0;right:0;bottom:0;z-index:999;transform:translateZ(0)}
+.edu-block{padding:16px 0;border-top:1px solid var(--border)}
+.edu-block:first-of-type{border-top:none;padding-top:4px}
+.edu-block h3{font-size:18px}

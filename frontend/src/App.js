@@ -249,17 +249,16 @@ $ ./contact --via linkedin`}</pre>
           </article>
           <article className="card">
             <div className="card-head">
-              <h3>Education - M.Tech</h3>
-              <span>2022 - 2024</span>
+              <h3>Education</h3>
             </div>
-            <p>M.Tech in Computer Science and Engineering, IIT Patna. CPI 9.01/10.</p>
-          </article>
-          <article className="card">
-            <div className="card-head">
-              <h3>Education - B.Tech</h3>
-              <span>2018 - 2022</span>
+            <div className="edu-block">
+              <div className="card-head"><h3>M.Tech - IIT Patna</h3><span>2022 - 2024</span></div>
+              <p>Computer Science and Engineering. CPI 9.01/10.</p>
             </div>
-            <p>B.Tech in Computer Science and Engineering, Dr. APJ Abdul Kalam Technical University, Lucknow. CGPA 8.8/10.</p>
+            <div className="edu-block">
+              <div className="card-head"><h3>B.Tech - AKTU Lucknow</h3><span>2018 - 2022</span></div>
+              <p>Computer Science and Engineering, Dr. APJ Abdul Kalam Technical University. CGPA 8.8/10.</p>
+            </div>
           </article>
         </section>
 
