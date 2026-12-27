@@ -269,3 +269,4 @@ img[alt="IIT Patna"]{height:26px!important;max-width:44px!important}
 .tl-dot img[src*="iitp-logo"]{height:26px!important;max-width:36px!important}
 .grid .card .streak{width:100%!important;height:240px!important;object-fit:contain!important;background:#0d1117}
 .grid .card .streak{object-fit:fill!important}
+.grid .card .streak{height:280px!important}
