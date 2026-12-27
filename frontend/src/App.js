@@ -36,13 +36,13 @@ const timeline = [
 
 const projects = [
   {
-    name: "DukaanOS",
+    name: "DhandhaWala",
     tag: "Featured project",
     description:
       "SaaS for small shopkeepers and Instagram sellers: inventory, POS billing, udhaar/khata, orders and a shareable storefront, with AI integrations. Java Spring Boot backend, Next.js frontend, deployed with CI on every push.",
     stack: ["Java 25", "Spring Boot", "Next.js", "PostgreSQL", "Docker", "GitHub Actions"],
-    live: "https://dukaan-os-ochre.vercel.app/",
-    code: "https://github.com/krishna6431/DukaanOS",
+    live: "https://dhandhawala.vercel.app/",
+    code: "https://github.com/krishna6431/DhandhaWala",
   },
   {
     name: "Stop-N-Rest",
@@ -103,7 +103,7 @@ const profileIcons = {
 };
 
 export default function App() {
-  const roles = ["Software Engineer @ Amazon", "LeetCode Knight 2067", "Building DukaanOS", "Backend Systems and System Design"];
+  const roles = ["Software Engineer @ Amazon", "LeetCode Knight 2067", "Building DhandhaWala", "Backend Systems and System Design"];
   const [roleIndex, setRoleIndex] = useState(0);
   const [typed, setTyped] = useState("");
   useEffect(() => {
@@ -121,10 +121,10 @@ export default function App() {
     const replies = {
       help: "commands: about | projects | skills | contact | dukaanos | clear",
       about: "SDE @ Amazon ShipTech, M.Tech IIT Patna, LeetCode Knight 2067",
-      projects: "DukaanOS (live), Stop-N-Rest, CampusVue, Knowledge Graph GNN",
+      projects: "DhandhaWala (live), Stop-N-Rest, CampusVue, Knowledge Graph GNN",
       skills: "Java, Spring Boot, AWS, Kafka, Kubernetes, System Design, DSA",
       contact: "Fastest reply on LinkedIn: linkedin.com/in/krishna6431",
-      dukaanos: "Live at dukaan-os-ochre.vercel.app",
+      dukaanos: "Live at dhandhawala.vercel.app",
       "sudo hire krishna": "Permission granted. Redirecting to LinkedIn...",
       matrix: "Wake up, Krishna. The system design has you.",
     };
@@ -375,7 +375,7 @@ $ ./contact --via linkedin`}</pre>
           <div className="cta">
             <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" className="logo-img small" src={logo("linkedin")} alt="" /> LinkedIn</a>
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
-            <a className="btn" href="https://dukaan-os-ochre.vercel.app/" target="_blank" rel="noreferrer">DukaanOS live</a>
+            <a className="btn" href="https://dhandhawala.vercel.app/" target="_blank" rel="noreferrer">DhandhaWala live</a>
           </div>
         </section>
       {!hirePopup && <button className="hire-fab" onClick={()=>setHirePopup(true)} aria-label="Connect">💬</button>}
