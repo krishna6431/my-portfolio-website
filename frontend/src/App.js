@@ -338,7 +338,7 @@ $ ./contact --via linkedin`}</pre>
         <section className="section">
           <h2>GitHub activity</h2>
           <img loading="lazy" decoding="async" className="streak" src="https://streak-stats.demolab.com?user=krishna6431&theme=dark&hide_border=true" alt="GitHub streak" />
-          <h2 className="subhead">Achievements wall</h2>
+          <h2 className="subhead">$ git log --achievements</h2>
           <div className="grid">
             {["GATE CS 98.5 percentile (2022)","TCS CodeVita rank 112 / 409 (2024)","Hacktoberfest selected twice","HackerRank DSA Intermediate","Google Kickstart + Meta HackerCup","MHRD appreciation letter"].map(a => (
               <article className="card" key={a}><h3>{a}</h3></article>
@@ -347,7 +347,7 @@ $ ./contact --via linkedin`}</pre>
         </section>
 
         <section className="section">
-          <h2>Certifications</h2>
+          <h2>$ ls certifications/</h2>
           <div className="grid">
             {["HackerRank DSA Intermediate","University of Michigan Python Specialization","Google Kickstart","Meta Hacker Cup"].map(c => <article className="card tilt" key={c}><h3>{c}</h3></article>)}
           </div>
