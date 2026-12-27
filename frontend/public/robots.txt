@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://krishatiitp.vercel.app/sitemap.xml

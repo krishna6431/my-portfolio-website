@@ -246,3 +246,14 @@ body{padding-bottom:34px}
 .edu-block{padding:16px 0;border-top:1px solid var(--border)}
 .edu-block:first-of-type{border-top:none;padding-top:4px}
 .edu-block h3{font-size:18px}
+/* Mobile nav, accessibility, performance */
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media(max-width:760px){
+  .nav{flex-wrap:wrap;row-gap:10px}
+  .nav nav{order:3;width:100%;display:flex;gap:16px;overflow-x:auto;padding-bottom:4px;margin-left:0}
+  .nav nav a{white-space:nowrap}
+  .themes{margin-left:auto}
+  h1{font-size:42px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
