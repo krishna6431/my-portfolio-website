@@ -279,3 +279,5 @@ img[alt="IIT Patna"]{height:26px!important;max-width:44px!important}
 .side-label{display:none;font-size:12px;color:var(--text);background:var(--card);border:1px solid var(--border);padding:4px 10px;border-radius:999px}
 .side-slider a:hover .side-label{display:block}
 @media(max-width:700px){.side-slider{right:8px;padding:10px 7px;gap:11px}}
+.side-label{display:block!important}
+.side-slider{border-radius:18px;padding:12px}
