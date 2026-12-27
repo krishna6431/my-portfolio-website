@@ -197,3 +197,16 @@ html[data-theme="light"] .terminal{background:#0d1117;color:#e6edf3}
 .term-input-row input::placeholder{color:#484f58}
 .card,.project{transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-4px) scale(1.005)}
+.hero-top{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:14px;margin-bottom:8px}
+.avatar{width:84px;height:84px;border-radius:50%;border:3px solid var(--accent);object-fit:cover}
+.status-dot{width:11px;height:11px;border-radius:50%;background:#f59e0b;display:inline-block}
+.status-dot.live{background:#3fb950;box-shadow:0 0 0 6px rgba(63,185,80,.18)}
+.streak{max-width:100%;border-radius:12px;border:1px solid var(--border)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+.palette{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);z-index:50;display:grid;place-items:start center;padding-top:14vh}
+.palette-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;width:min(440px,92vw);display:flex;flex-direction:column;gap:6px}
+.palette-box p{color:var(--accent);margin:0 0 8px}
+.palette-box a{padding:12px 14px;border-radius:8px;color:var(--text)}
+.palette-box a:hover{background:var(--surface2)}
+button.btn{font:inherit;cursor:pointer;color:var(--text)}

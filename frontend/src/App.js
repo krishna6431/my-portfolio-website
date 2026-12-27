@@ -126,6 +126,17 @@ export default function App() {
     else setTermLines([...termLines, "$ " + cmd, replies[cmd] || "command not found - try 'help'"]);
     setTermInput("");
   };
+  const [palette, setPalette] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [dukaanStatus, setDukaanStatus] = useState("checking");
+  useEffect(() => {
+    fetch("https://dukaanos-backend-qnjz.onrender.com/api/health").then(r => r.json()).then(d => setDukaanStatus(d.status === "UP" ? "live" : "down")).catch(() => setDukaanStatus("waking"));
+    const onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(v => !v); } };
+    window.addEventListener("keydown", onKey);
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); }), { threshold: 0.12 });
+    document.querySelectorAll(".section,.card").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+    return () => { window.removeEventListener("keydown", onKey); io.disconnect(); };
+  }, []);
   const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-v2") || "midnight");
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -151,6 +162,7 @@ export default function App() {
       <main id="top">
         <section className="hero">
           <p className="eyebrow">{typed}<span className="cursor">|</span></p>
+          <div className="hero-top"><img loading="lazy" decoding="async" className="avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /><span className={"status-dot " + dukaanStatus} /> DukaanOS backend: {dukaanStatus}</div>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
             Backend engineer at Amazon. I design systems that stay reliable at scale, and I ship in public - DukaanOS, one meaningful commit every day.
@@ -159,6 +171,8 @@ export default function App() {
             <a className="btn primary" href="#projects">See my work</a>
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
             <a className="btn" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="btn" href="/resume.html" target="_blank" rel="noreferrer">Resume</a>
+            <button className="btn" onClick={() => { navigator.clipboard.writeText("vermakrish921@gmail.com"); setCopied(true); }}>{copied ? "Copied" : "Copy email"}</button>
           </div>
           <div className="socials">
             <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img loading="lazy" decoding="async" src={logo("github")} alt="GitHub" /></a>
@@ -289,6 +303,29 @@ $ ./hire-me --role SDE2`}</pre>
           </div>
         </section>
 
+        <section className="section">
+          <h2>Daily commit streak</h2>
+          <img loading="lazy" decoding="async" className="streak" src="https://streak-stats.demolab.com?user=krishna6431&theme=dark&hide_border=true" alt="GitHub streak" />
+          <h2 className="subhead">Build in public log</h2>
+          <div className="grid">
+            {["Added POS billing flow","Added Docker and CI deployment setup","Made database connection optional at startup","Fixed auth service wiring for deployment","Rebuilt portfolio in developer terminal style"].map(c => (
+              <article className="card" key={c}><p className="tag">DukaanOS / portfolio</p><h3>{c}</h3></article>
+            ))}
+          </div>
+          <h2 className="subhead">Achievements wall</h2>
+          <div className="grid">
+            {["GATE CS 98.5 percentile (2022)","TCS CodeVita rank 112 / 409 (2024)","Hacktoberfest selected twice","HackerRank DSA Intermediate","Google Kickstart + Meta HackerCup","MHRD appreciation letter"].map(a => (
+              <article className="card" key={a}><h3>🏅 {a}</h3></article>
+            ))}
+          </div>
+          <h2 className="subhead">Notes I am learning from</h2>
+          <div className="grid">
+            {["Caching: cache-aside vs write-through, TTL and invalidation","Transactions and isolation levels, with overselling as the example","Replication, consistency models and CAP trade-offs","Money as integer paise, never float - from DukaanOS billing"].map(n => (
+              <article className="card" key={n}><p className="tag">System design</p><h3>{n}</h3></article>
+            ))}
+          </div>
+        </section>
+
         <section id="contact" className="section contact">
           <h2>Let us build something great</h2>
           <p>Open to SDE2 roles and good conversations on backend systems, system design and building products. Fastest reply on LinkedIn.</p>
@@ -300,6 +337,16 @@ $ ./hire-me --role SDE2`}</pre>
         </section>
       </main>
 
+      {palette && (
+        <div className="palette" onClick={() => setPalette(false)}>
+          <div className="palette-box" onClick={e => e.stopPropagation()}>
+            <p>$ jump to</p>
+            {[["Experience","#experience"],["Projects","#projects"],["Skills","#skills"],["Contact","#contact"]].map(([label,href]) => (
+              <a key={href} href={href} onClick={() => setPalette(false)}>{label}</a>
+            ))}
+          </div>
+        </div>
+      )}
       <footer>Krishna Kant Verma · Software Engineer @ Amazon · Built with React, deployed on Vercel</footer>
     </div>
   );
