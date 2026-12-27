@@ -107,4 +107,10 @@ let secret=Math.floor(Math.random()*100)+1,tries=0;
 document.getElementById("check-guess").onclick=()=>{tries++;const g=Number(document.getElementById("guess").value);document.getElementById("guess-result").textContent=g===secret?"Correct in "+tries+" tries":g<secret?"Too low - tries "+tries:"Too high - tries "+tries;};
 document.getElementById("new-guess").onclick=()=>{secret=Math.floor(Math.random()*100)+1;tries=0;document.getElementById("guess-result").textContent="New number picked";document.getElementById("guess").value="";};
 </script>
+<script>
+document.getElementById("typed").addEventListener("keydown",function(e){
+  if(e.key==="Tab"){e.preventDefault();const s=this.selectionStart;this.setRangeText("    ",s,this.selectionEnd,"end");this.dispatchEvent(new Event("input"));}
+  if(e.key==="Enter"){const before=this.value.slice(0,this.selectionStart);const lastLine=before.split("\n").pop();const indent=(lastLine.match(/^\s*/) || [""])[0];const extra=lastLine.trim().endsWith("{")?"    ":"";setTimeout(()=>{const s=this.selectionStart;this.setRangeText(indent+extra,s,s,"end");},0);}
+});
+</script>
 </body></html>
