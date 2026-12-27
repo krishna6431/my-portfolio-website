@@ -20,7 +20,7 @@ const sentences=["public static void main string args","binary search runs in lo
 let startTime,current="",errors=0;
 const typedEl=document.getElementById("typed");
 document.getElementById("start").onclick=()=>{current=sentences[Math.floor(Math.random()*sentences.length)];document.getElementById("target").textContent=current;typedEl.value="";typedEl.disabled=false;typedEl.focus();startTime=Date.now();errors=0;document.getElementById("type-score").innerHTML="";};
-typedEl.oninput=e=>{const v=e.target.value;if(!current.startsWith(v))errors++;if(v===current){const s=(Date.now()-startTime)/1000;const words=current.split(" ").length;const wpm=Math.round(words/s*60);const acc=Math.max(0,Math.round(100-errors*2));const grade=wpm>=60?"Excellent":wpm>=40?"Great":wpm>=25?"Good":"Keep practising";document.getElementById("type-score").innerHTML='<div class="score">SCORE CARD\nTime: '+s.toFixed(1)+'s\nSpeed: '+wpm+' WPM\nAccuracy: '+acc+'%\nGrade: '+grade+'</div>';e.target.disabled=true;}};
+typedEl.addEventListener("input",e=>{const v=e.target.value;document.getElementById("target").style.color=current.startsWith(v)?"#58a6ff":"#f85149";if(v.trim()===current){const s=(Date.now()-startTime)/1000;const words=current.split(" ").length;const wpm=Math.round(words/s*60);const acc=Math.max(0,Math.round(100-errors*2));const grade=wpm>=60?"Excellent":wpm>=40?"Great":wpm>=25?"Good":"Keep practising";document.getElementById("type-score").innerHTML='<div class="score">SCORE CARD\nTime: '+s.toFixed(1)+'s\nSpeed: '+wpm+' WPM\nAccuracy: '+acc+'%\nGrade: '+grade+'</div>';e.target.disabled=true;}});
 
 const qs=[
 ["Binary search on a sorted array?","O(log n)",["O(n)","O(log n)","O(n log n)","O(1)"]],
