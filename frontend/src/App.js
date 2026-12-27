@@ -109,6 +109,23 @@ export default function App() {
     const next = setTimeout(() => setRoleIndex((roleIndex + 1) % roles.length), 2600);
     return () => { clearInterval(type); clearTimeout(next); };
   }, [roleIndex]);
+  const [termLines, setTermLines] = useState(["Type 'help' and press Enter"]);
+  const [termInput, setTermInput] = useState("");
+  const runCommand = (e) => {
+    if (e.key !== "Enter") return;
+    const cmd = termInput.trim().toLowerCase();
+    const replies = {
+      help: "commands: about | projects | skills | contact | dukaanos | clear",
+      about: "SDE @ Amazon ShipTech, M.Tech IIT Patna, LeetCode Knight 2067",
+      projects: "DukaanOS (live), Stop-N-Rest, CampusVue, Knowledge Graph GNN",
+      skills: "Java, Spring Boot, AWS, Kafka, Kubernetes, System Design, DSA",
+      contact: "Fastest reply on LinkedIn: linkedin.com/in/krishna6431",
+      dukaanos: "Live at dukaan-os-ochre.vercel.app - daily commits in public",
+    };
+    if (cmd === "clear") setTermLines([]);
+    else setTermLines([...termLines, "$ " + cmd, replies[cmd] || "command not found - try 'help'"]);
+    setTermInput("");
+  };
   const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-v2") || "midnight");
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -163,6 +180,8 @@ export default function App() {
   "goal": "SDE2 at a top MNC"
 }
 $ ./hire-me --role SDE2`}</pre>
+            <div className="term-output">{termLines.map((line, i) => <div key={i}>{line}</div>)}</div>
+            <div className="term-input-row"><span>$</span><input value={termInput} onChange={(e) => setTermInput(e.target.value)} onKeyDown={runCommand} placeholder="try: help" aria-label="Terminal command" /></div>
           </div>
           <div className="stats">
             <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>

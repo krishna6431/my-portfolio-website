@@ -191,3 +191,9 @@ html[data-theme="light"] .terminal{background:#0d1117;color:#e6edf3}
 .dot.red{background:#ff5f57}.dot.yellow{background:#febc2e}.dot.green{background:#28c840}
 .terminal-title{margin-left:10px;color:var(--muted);font-size:13px}
 .terminal pre{margin:0;padding:20px 22px;overflow-x:auto;line-height:1.75;font-size:14.5px;color:#a5d6a7}
+.term-output{padding:0 22px 8px;color:#8be9fd;line-height:1.8;font-size:14px;white-space:pre-wrap}
+.term-input-row{display:flex;gap:10px;align-items:center;padding:12px 22px 18px;color:#3fb950}
+.term-input-row input{flex:1;background:transparent;border:none;outline:none;color:#e6edf3;font:inherit;font-size:14.5px}
+.term-input-row input::placeholder{color:#484f58}
+.card,.project{transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px) scale(1.005)}
