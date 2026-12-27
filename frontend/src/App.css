@@ -260,3 +260,4 @@ body{padding-bottom:34px}
 img[alt="IIT Patna"]{border-radius:50%!important;width:34px!important;height:34px!important;object-fit:cover;padding:0!important}
 .tl-dot img[src*="IITP"]{border-radius:50%;width:36px;height:36px;object-fit:cover;padding:0}
 img[alt="IIT Patna"],.tl-dot img[src*="iitp-logo"]{border-radius:0!important;width:auto!important;height:38px!important;object-fit:contain;padding:4px!important;background:#fff}
+.grid .card .streak{width:100%;height:170px;object-fit:contain;background:#161b22;border-radius:12px}
