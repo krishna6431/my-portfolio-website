@@ -63,11 +63,12 @@ const projects = [
   },
   {
     name: "CampusVue - College ERP",
-    tag: "Full-stack",
+    tag: "Full-stack · Live demo",
     description:
-      "MERN-based college ERP simplifying academic and administrative management for students, staff and administration.",
+      "MERN-based college ERP simplifying academic and administrative management for students, staff and administration, with one-click demo login for student, faculty and admin.",
     stack: ["React", "Express", "MongoDB", "Node.js"],
-    code: "https://github.com/krishna6431",
+    live: "https://erp-campusvue.vercel.app",
+    code: "https://github.com/krishna6431/CampusVue-College-ERP-System",
   },
   {
     name: "Dynamic Knowledge Graph Alignment",
