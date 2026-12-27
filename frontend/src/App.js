@@ -231,7 +231,7 @@ $ ./contact --via linkedin`}</pre>
         </section>
 
         <section id="experience" className="section">
-          <h2>Where I have worked</h2>
+          <h2>$ cat experience.log</h2>
           <article className="card">
             <div className="card-head">
               <h3><img loading="lazy" decoding="async" className="logo-img" src={logo("amazon")} alt="Amazon" /> Software Development Engineer - Amazon</h3>
@@ -274,7 +274,7 @@ $ ./contact --via linkedin`}</pre>
         </section>
 
         <section className="section">
-          <h2>The journey so far</h2>
+          <h2>$ git log --oneline journey</h2>
           <div className="timeline">
             {timeline.map((item) => (
               <div className="tl-item" key={item.title}>
@@ -290,7 +290,7 @@ $ ./contact --via linkedin`}</pre>
         </section>
 
         <section id="projects" className="section">
-          <h2>Things I have built</h2>
+          <h2>$ ls projects/</h2>
           <div className="grid">
             {projects.map((p) => (
               <article className="card project" key={p.name}>
@@ -310,7 +310,7 @@ $ ./contact --via linkedin`}</pre>
         </section>
 
         <section id="skills" className="section">
-          <h2>What I bring to the table</h2>
+          <h2>$ cat skills.json</h2>
           <div className="bars">
             {skillGroups.map((group) => (
               <div key={group.title} className="skill-group">
@@ -323,7 +323,7 @@ $ ./contact --via linkedin`}</pre>
               </div>
             ))}
           </div>
-          <h2 className="subhead">Proof of problem solving</h2>
+          <h2 className="subhead">$ ./run problem-solving --stats</h2>
           <div className="grid">
             {profiles.map((p) => (
               <article className="card" key={p.name}>
@@ -336,7 +336,7 @@ $ ./contact --via linkedin`}</pre>
         </section>
 
         <section className="section">
-          <h2>GitHub activity</h2>
+          <h2>$ git status --activity</h2>
           <img loading="lazy" decoding="async" className="streak" src="https://streak-stats.demolab.com?user=krishna6431&theme=dark&hide_border=true" alt="GitHub streak" />
           <h2 className="subhead">$ git log --achievements</h2>
           <div className="grid">
@@ -351,14 +351,14 @@ $ ./contact --via linkedin`}</pre>
           <div className="grid">
             {["HackerRank DSA Intermediate","University of Michigan Python Specialization","Google Kickstart","Meta Hacker Cup"].map(c => <article className="card tilt" key={c}><h3>{c}</h3></article>)}
           </div>
-          <h2 className="subhead">Recommendations</h2>
+          <h2 className="subhead">$ cat recommendations.txt</h2>
           <div className="grid">
-            <article className="card tilt"><h3>Recommendations on LinkedIn</h3><p>Colleague and manager recommendations are available on my LinkedIn profile.</p><a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">View LinkedIn</a></article>
+            <article className="card tilt"><h3>$ cat recommendations.txt on LinkedIn</h3><p>Colleague and manager recommendations are available on my LinkedIn profile.</p><a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">View LinkedIn</a></article>
           </div>
         </section>
 
         <section id="contact" className="section contact">
-          <h2>Let us build something great</h2>
+          <h2>$ ./contact --build-something-great</h2>
           <p>Open to senior backend engineering opportunities and conversations on system design and product engineering. Fastest reply on LinkedIn.</p>
           <div className="cta">
             <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" className="logo-img small" src={logo("linkedin")} alt="" /> LinkedIn</a>
