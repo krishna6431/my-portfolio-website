@@ -135,7 +135,7 @@ export default function App() {
   const [palette, setPalette] = useState(false);
   const [copied, setCopied] = useState(false);
   const [hirePopup, setHirePopup] = useState(false);
-  useEffect(()=>{ if(sessionStorage.getItem("hire-popup")) return; const tm=setTimeout(()=>setHirePopup(true),25000); return ()=>clearTimeout(tm); },[]);
+  useEffect(()=>{ if(sessionStorage.getItem("hire-popup")) return; const tm=setTimeout(()=>setHirePopup(true),800); return ()=>clearTimeout(tm); },[]);
   const [activeSection, setActiveSection] = useState("top");
   useEffect(() => {
     const onScroll = () => {
