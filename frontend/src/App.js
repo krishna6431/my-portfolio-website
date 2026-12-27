@@ -24,10 +24,10 @@ const skills = [
   { name: "Node.js / Express", level: 82 }, { name: "Docker", level: 85 },
 ];
 const timeline = [
-  { year: "2025 – Present", icon: "🚀", title: "Software Development Engineer · Amazon", detail: "ShipTech Lifecycle Management, Deviation Management, Gurugram" },
-  { year: "2024 – 2025", icon: "🏦", title: "Senior Software Engineer · FYNDNA", detail: "HDFC Bank onboarding, Credit Card against FD flow, Pune" },
-  { year: "2022 – 2024", icon: "🎓", title: "M.Tech CSE · IIT Patna", detail: "CPI 9.01/10 · Graph Neural Network research" },
-  { year: "2018 – 2022", icon: "💻", title: "B.Tech CSE · AKTU Lucknow", detail: "CGPA 8.8/10 · Coding club head, GATE CS 98.5 percentile" },
+  { year: "2025 – Present", icon: "amazon", title: "Software Development Engineer · Amazon", detail: "ShipTech Lifecycle Management, Deviation Management, Gurugram" },
+  { year: "2024 – 2025", icon: "hdfcbank", title: "Senior Software Engineer · FYNDNA", detail: "HDFC Bank onboarding, Credit Card against FD flow, Pune" },
+  { year: "2022 – 2024", icon: "googlescholar", title: "M.Tech CSE · IIT Patna", detail: "CPI 9.01/10 · Graph Neural Network research" },
+  { year: "2018 – 2022", icon: "leetcode", title: "B.Tech CSE · AKTU Lucknow", detail: "CGPA 8.8/10 · Coding club head, GATE CS 98.5 percentile" },
 ];
 
 const projects = [
@@ -187,7 +187,7 @@ export default function App() {
           <div className="timeline">
             {timeline.map((item) => (
               <div className="tl-item" key={item.title}>
-                <div className="tl-dot">{item.icon}</div>
+                <div className="tl-dot"><img className="logo-img" src={logo(item.icon)} alt="" /></div>
                 <div className="tl-body">
                   <span className="tl-year">{item.year}</span>
                   <h3>{item.title}</h3>

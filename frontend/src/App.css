@@ -147,3 +147,10 @@ h2::before{content:""}
 .stats .logo-img{width:auto;height:26px;max-width:64px}
 .card h3 .logo-img{width:auto;height:24px;max-width:70px}
 .section{padding-top:56px}
+/* Timeline upgrade */
+.tl-body{background:color-mix(in srgb,var(--surface) 58%,transparent);backdrop-filter:blur(18px) saturate(150%);border:1px solid color-mix(in srgb,var(--text) 15%,transparent);border-radius:20px;padding:20px 24px;box-shadow:0 18px 44px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.12);transition:.22s}
+.tl-body:hover{transform:translateX(4px);border-color:var(--accent)}
+.tl-year{display:inline-block;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);background:color-mix(in srgb,var(--accent) 14%,transparent);padding:5px 11px;border-radius:999px}
+.tl-dot{background:var(--surface);box-shadow:0 0 0 7px color-mix(in srgb,var(--accent) 14%,transparent)}
+.tl-dot .logo-img{width:auto;height:24px;max-width:34px;margin:0}
+.tl-item{padding-bottom:22px}
