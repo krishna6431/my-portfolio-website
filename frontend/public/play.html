@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playground - krishatiitp</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><style>
+body{font-family:"JetBrains Mono",ui-monospace,monospace;background:#0d1117;color:#e6edf3;max-width:860px;margin:40px auto;padding:0 22px;line-height:1.7}
+a{color:#3fb950}h1::before{content:"$ ";color:#3fb950}.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:24px;margin:22px 0}
+button{background:#3fb950;color:#0d1117;border:none;border-radius:8px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer}
+input{width:100%;box-sizing:border-box;background:#010409;border:1px solid #30363d;border-radius:8px;padding:14px;color:#e6edf3;font:inherit;margin-top:12px}
+#target{color:#58a6ff;font-size:18px}.muted{color:#8b949e}
+</style></head><body>
+<p><a href="/">← back to portfolio</a></p><h1>playground</h1><p class="muted">Small games for visitors. No signup, just play.</p>
+<div class="card"><h2>Typing speed test</h2><p id="target">Click start, then type the sentence exactly.</p><input id="typed" placeholder="Type here" disabled><p id="result"></p><button id="start">Start</button></div>
+<div class="card"><h2>Guess the complexity</h2><p id="quiz"></p><div id="options"></div><p id="quiz-result"></p><button id="next">Next question</button></div>
+<script>
+const sentences=["public static void main","binary search runs in log n","hash map gives constant average lookup","spring boot makes microservices easy"];
+let startTime,current="";
+document.getElementById("start").onclick=()=>{current=sentences[Math.floor(Math.random()*sentences.length)];document.getElementById("target").textContent=current;const i=document.getElementById("typed");i.value="";i.disabled=false;i.focus();startTime=Date.now();document.getElementById("result").textContent="";};
+document.getElementById("typed").oninput=e=>{if(e.target.value===current){const s=(Date.now()-startTime)/1000;const wpm=Math.round((current.split(" ").length/s)*60);document.getElementById("result").textContent="Done in "+s.toFixed(1)+"s - about "+wpm+" WPM";e.target.disabled=true;}};
+const qs=[["Binary search on sorted array?","O(log n)",["O(n)","O(log n)","O(n log n)"]],["HashMap average lookup?","O(1)",["O(1)","O(log n)","O(n)"]],["Merge sort?","O(n log n)",["O(n)","O(n log n)","O(n^2)"]],["Nested loop over n x n?","O(n^2)",["O(n)","O(2^n)","O(n^2)"]]];
+let qi=0;
+function showQ(){const q=qs[qi%qs.length];document.getElementById("quiz").textContent=q[0];document.getElementById("quiz-result").textContent="";document.getElementById("options").innerHTML=q[2].map(o=>'<button style="margin:6px" onclick="answer(\''+o+'\')">'+o+"</button>").join("");}
+window.answer=o=>{document.getElementById("quiz-result").textContent=o===qs[qi%qs.length][1]?"Correct":"Wrong - answer is "+qs[qi%qs.length][1];};
+document.getElementById("next").onclick=()=>{qi++;showQ();};showQ();
+</script></body></html>
