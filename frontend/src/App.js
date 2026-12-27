@@ -79,9 +79,9 @@ const projects = [
 ];
 
 const profiles = [
-  { name: "LeetCode", detail: "Knight · Rated 2067" },
+  { name: "LeetCode", detail: "Knight · Rated 2067", stats: "https://leetcard.jacoblin.cool/krishna6431?theme=dark&font=JetBrains%20Mono&ext=heatmap" },
   { name: "CodeChef", detail: "4 star · Rated 1851" },
-  { name: "Codeforces", detail: "Specialist · Rated 1577" },
+  { name: "Codeforces", detail: "Specialist · Rated 1577", stats: "https://codeforces-readme-stats.vercel.app/api/card?username=krishna6431&theme=dark" },
   { name: "GeeksforGeeks", detail: "Institute rank #1" },
   { name: "DSA", detail: "3000+ problems solved across platforms" },
   { name: "TCS CodeVita 2024", detail: "Rank 112 in Round 1 · Rank 409 in Round 2" },
@@ -316,6 +316,7 @@ $ ./contact --via linkedin`}</pre>
               <article className="card" key={p.name}>
                 <h3><img loading="lazy" decoding="async" className="logo-img" src={logo(profileIcons[p.name] || "code")} alt={p.name} /> {p.name}</h3>
                 <p>{p.detail}</p>
+                {p.stats && <img loading="lazy" decoding="async" className="streak" src={p.stats} alt={p.name + " live stats"} />}
               </article>
             ))}
           </div>
