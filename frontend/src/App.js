@@ -159,6 +159,7 @@ export default function App() {
           <a href="#projects">Projects</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
+          <a href="/blog.html">Blog</a>
           <a href="/play.html">Playground</a>
         </nav>
         <div className="themes">
