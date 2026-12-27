@@ -325,16 +325,7 @@ $ ./contact --via linkedin`}</pre>
         </section>
 
         <section className="section">
-          <h2>Case study: DukaanOS architecture</h2>
-          <div className="grid">
-            {[
-              ["Multi-tenancy","Every product, bill and staff role is scoped per shop. SKU uniqueness is per shop, not global."],
-              ["Money correctness","Prices stored as integer paise, never float. Bill lines snapshot name and price."],
-              ["Concurrency","Atomic stock adjustments so two sales of the last unit cannot both succeed."],
-              ["Deployment","Next.js on Vercel, Spring Boot Docker on Render, Neon Postgres, GitHub Actions CI."],
-            ].map(([title,body]) => <article className="card tilt" key={title}><h3>{title}</h3><p>{body}</p></article>)}
-          </div>
-          <h2 className="subhead">Certifications</h2>
+          <h2>Certifications</h2>
           <div className="grid">
             {["HackerRank DSA Intermediate","University of Michigan Python Specialization","Google Kickstart","Meta Hacker Cup"].map(c => <article className="card tilt" key={c}><h3>🎖️ {c}</h3></article>)}
           </div>
