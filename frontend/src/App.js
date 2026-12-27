@@ -122,6 +122,8 @@ export default function App() {
       skills: "Java, Spring Boot, AWS, Kafka, Kubernetes, System Design, DSA",
       contact: "Fastest reply on LinkedIn: linkedin.com/in/krishna6431",
       dukaanos: "Live at dukaan-os-ochre.vercel.app",
+      "sudo hire krishna": "Permission granted. Redirecting to LinkedIn...",
+      matrix: "Wake up, Krishna. The system design has you.",
     };
     if (cmd === "clear") setTermLines([]);
     else setTermLines([...termLines, "$ " + cmd, replies[cmd] || "command not found - try 'help'"]);
@@ -143,6 +145,7 @@ export default function App() {
   }, [theme]);
   return (
     <div className="page">
+      <div className="scroll-progress" />
       <header className="nav">
         <a className="logo" href="#top"><img loading="lazy" decoding="async" className="nav-avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /> KKV</a>
         <nav>
@@ -318,6 +321,26 @@ $ ./contact --via linkedin`}</pre>
             {["GATE CS 98.5 percentile (2022)","TCS CodeVita rank 112 / 409 (2024)","Hacktoberfest selected twice","HackerRank DSA Intermediate","Google Kickstart + Meta HackerCup","MHRD appreciation letter"].map(a => (
               <article className="card" key={a}><h3>🏅 {a}</h3></article>
             ))}
+          </div>
+        </section>
+
+        <section className="section">
+          <h2>Case study: DukaanOS architecture</h2>
+          <div className="grid">
+            {[
+              ["Multi-tenancy","Every product, bill and staff role is scoped per shop. SKU uniqueness is per shop, not global."],
+              ["Money correctness","Prices stored as integer paise, never float. Bill lines snapshot name and price."],
+              ["Concurrency","Atomic stock adjustments so two sales of the last unit cannot both succeed."],
+              ["Deployment","Next.js on Vercel, Spring Boot Docker on Render, Neon Postgres, GitHub Actions CI."],
+            ].map(([title,body]) => <article className="card tilt" key={title}><h3>{title}</h3><p>{body}</p></article>)}
+          </div>
+          <h2 className="subhead">Certifications</h2>
+          <div className="grid">
+            {["HackerRank DSA Intermediate","University of Michigan Python Specialization","Google Kickstart","Meta Hacker Cup"].map(c => <article className="card tilt" key={c}><h3>🎖️ {c}</h3></article>)}
+          </div>
+          <h2 className="subhead">Recommendations</h2>
+          <div className="grid">
+            <article className="card tilt"><h3>Recommendations on LinkedIn</h3><p>Colleague and manager recommendations are available on my LinkedIn profile.</p><a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">View LinkedIn</a></article>
           </div>
         </section>
 
