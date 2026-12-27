@@ -132,7 +132,10 @@ export default function App() {
   const [palette, setPalette] = useState(false);
   const [copied, setCopied] = useState(false);
   useEffect(() => {
-    const onKey = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(v => !v); } };
+    console.log("%c$ whoami\nKrishna Kant Verma - SDE @ Amazon\nTry the terminal on the page: help", "color:#3fb950;font-family:monospace");
+    const onKey = (e) => {
+      if (e.key === "?" && !e.target.matches("input,textarea")) alert("Shortcuts: Ctrl+K palette, ? help");
+      if (e.target.matches("input,textarea")) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette(v => !v); } };
     window.addEventListener("keydown", onKey);
     const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.classList.add("visible"); }), { threshold: 0.12 });
     document.querySelectorAll(".section,.card").forEach(el => { el.classList.add("reveal"); io.observe(el); });
@@ -335,6 +338,30 @@ $ ./contact --via linkedin`}</pre>
           </div>
         </section>
 
+        <section className="section">
+          <h2>GitHub contributions</h2>
+          <img loading="lazy" decoding="async" className="streak" src="https://ghchart.rshah.org/3fb950/krishna6431" alt="GitHub contribution graph" />
+          <h2 className="subhead">LeetCode stats</h2>
+          <img loading="lazy" decoding="async" className="streak" src="https://leetcard.jacoblin.cool/krishna6431?theme=dark&font=JetBrains%20Mono" alt="LeetCode stats" />
+          <h2 className="subhead">Experience as git log</h2>
+          <div className="terminal"><pre>{`$ git log --oneline career
+a1b2c3d (HEAD -> main) SDE @ Amazon, ShipTech (2025 - Present)
+e4f5g6h Senior Software Engineer @ FYNDNA, HDFC onboarding (2024 - 2025)
+i7j8k9l M.Tech CSE @ IIT Patna, CPI 9.01 (2022 - 2024)
+m0n1o2p B.Tech CSE @ AKTU, CGPA 8.8 (2018 - 2022)`}</pre></div>
+          <h2 className="subhead">Tech stack as package.json</h2>
+          <div className="terminal"><pre>{`{
+  "name": "krishna-kant-verma",
+  "dependencies": {
+    "java": "expert", "spring-boot": "expert",
+    "aws": "advanced", "kafka": "advanced",
+    "kubernetes": "advanced", "postgresql": "advanced",
+    "react": "advanced", "nextjs": "advanced",
+    "system-design": "advanced", "dsa": "knight-2067"
+  }
+}`}</pre></div>
+        </section>
+
         <section id="contact" className="section contact">
           <h2>Let us build something great</h2>
           <p>Open to senior backend engineering opportunities and conversations on system design and product engineering. Fastest reply on LinkedIn.</p>
@@ -356,6 +383,7 @@ $ ./contact --via linkedin`}</pre>
           </div>
         </div>
       )}
+      <div className="status-bar"><span>⎇ main</span><span>UTF-8</span><span>Java</span><span>Gurugram, India</span><span className="status-right">krishatiitp</span></div>
       <footer>Krishna Kant Verma · Software Engineer @ Amazon · Built with React, deployed on Vercel</footer>
     </div>
   );
