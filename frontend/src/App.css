@@ -270,3 +270,5 @@ img[alt="IIT Patna"]{height:26px!important;max-width:44px!important}
 .grid .card .streak{width:100%!important;height:240px!important;object-fit:contain!important;background:#0d1117}
 .grid .card .streak{object-fit:fill!important}
 .grid .card .streak{height:280px!important}
+.grid .card{padding:20px}
+.grid .card .streak{width:calc(100% + 40px)!important;max-width:none;margin:14px -20px -20px;border-radius:0 0 14px 14px}
