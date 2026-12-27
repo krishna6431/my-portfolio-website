@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./App.css";
 
 const logoOverrides = {
-  iitpatna: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/IITP-Full.png/250px-IITP-Full.png",
+  iitpatna: "https://iitp.ac.in/images/iitp-logo.png",
   iert: "https://www.iert.ac.in/favicon.ico",
   amazon: "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg",
   amazonaws: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
@@ -254,7 +254,7 @@ $ ./contact --via linkedin`}</pre>
               <h3>Education</h3>
             </div>
             <div className="edu-block">
-              <div className="card-head"><h3><img loading="lazy" decoding="async" className="logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/IITP-Full.png/250px-IITP-Full.png" alt="IIT Patna" /> M.Tech - IIT Patna</h3><span>2022 - 2024</span></div>
+              <div className="card-head"><h3><img loading="lazy" decoding="async" className="logo-img" src="https://iitp.ac.in/images/iitp-logo.png" alt="IIT Patna" /> M.Tech - IIT Patna</h3><span>2022 - 2024</span></div>
               <p>Computer Science and Engineering. CPI 9.01/10.</p>
             </div>
             <div className="edu-block">
