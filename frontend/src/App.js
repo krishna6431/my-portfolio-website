@@ -137,7 +137,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState("top");
   useEffect(() => {
     const onScroll = () => {
-      const ids = ["contact","skills","projects","experience","top"];
+      const ids = ["contact","certifications","achievements","skills","projects","journey","experience","top"];
       for (const id of ids) { const el=document.getElementById(id); if(el && el.getBoundingClientRect().top <= window.innerHeight*0.45){ setActiveSection(id); break; } }
     };
     onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
@@ -179,14 +179,14 @@ export default function App() {
       </header>
 
       <nav className="side-slider" aria-label="Section navigation">
-        {[["top","Home"],["experience","Experience"],["projects","Projects"],["skills","Skills"],["contact","Contact"]].map(([id,label])=>(
+        {[["top","Home"],["experience","Experience"],["journey","Journey"],["projects","Projects"],["skills","Skills"],["achievements","Achievements"],["certifications","Certifications"],["contact","Contact"]].map(([id,label])=>(
           <a key={id} href={"#"+id} title={label} aria-label={label} className={activeSection===id ? "active" : ""}><span className="side-dot" /><span className="side-label">{label}</span></a>
         ))}
         <a href="/blog.html" title="Blog" aria-label="Blog"><span className="side-dot" /><span className="side-label">Blog</span></a>
         <a href="/play.html" title="Playground" aria-label="Playground"><span className="side-dot" /><span className="side-label">Playground</span></a>
       </nav>
       <main id="top">
-        <section className="hero">
+        <section id="top" className="hero">
           <p className="eyebrow">{typed}<span className="cursor">|</span></p>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
@@ -282,7 +282,7 @@ $ ./contact --via linkedin`}</pre>
           </article>
         </section>
 
-        <section className="section">
+        <section id="journey" className="section">
           <h2>$ git log --oneline journey</h2>
           <div className="timeline">
             {timeline.map((item) => (
@@ -344,7 +344,7 @@ $ ./contact --via linkedin`}</pre>
           </div>
         </section>
 
-        <section className="section">
+        <section id="achievements" className="section">
           <h2>$ git status --activity</h2>
           <img loading="lazy" decoding="async" className="streak" src="https://streak-stats.demolab.com?user=krishna6431&theme=dark&hide_border=true" alt="GitHub streak" />
           <h2 className="subhead">$ git log --achievements</h2>
@@ -355,7 +355,7 @@ $ ./contact --via linkedin`}</pre>
           </div>
         </section>
 
-        <section className="section">
+        <section id="certifications" className="section">
           <h2>$ ls certifications/</h2>
           <div className="grid">
             {["HackerRank DSA Intermediate","University of Michigan Python Specialization","Google Kickstart","Meta Hacker Cup"].map(c => <article className="card tilt" key={c}><h3>{c}</h3></article>)}
