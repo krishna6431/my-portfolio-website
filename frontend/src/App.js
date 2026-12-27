@@ -111,7 +111,7 @@ export default function App() {
     let i = 0;
     const type = setInterval(() => { i += 1; setTyped(word.slice(0, i)); if (i >= word.length) clearInterval(type); }, 55);
     const next = setTimeout(() => setRoleIndex((roleIndex + 1) % roles.length), 2600);
-    return (<><canvas id="code-rain" aria-hidden="true" />) => { clearInterval(type); clearTimeout(next); };
+    return () => { clearInterval(type); clearTimeout(next); };
   }, [roleIndex]);
   const [termLines, setTermLines] = useState(["Type 'help' and press Enter"]);
   const [termInput, setTermInput] = useState("");
@@ -161,7 +161,8 @@ export default function App() {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("portfolio-theme-v3", theme);
   }, [theme]);
-  return (
+  return (<>
+      <canvas id="code-rain" aria-hidden="true" />
     <div className="page">
       <div className="scroll-progress" />
       <header className="nav">
