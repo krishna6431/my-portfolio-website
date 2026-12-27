@@ -9,10 +9,10 @@ const logoOverrides = {
 };
 const logo = (slug) => logoOverrides[slug] || `https://cdn.simpleicons.org/${slug}`;
 const themes = [
-  { id: "midnight", label: "🌙 Midnight" },
-  { id: "light", label: "☀️ Light" },
-  { id: "ocean", label: "🌊 Ocean" },
-  { id: "sunset", label: "🌇 Sunset" },
+  { id: "midnight", label: "Midnight", color: "#ff6b35" },
+  { id: "light", label: "Light", color: "#faf7f0" },
+  { id: "ocean", label: "Ocean", color: "#22d3ee" },
+  { id: "sunset", label: "Sunset", color: "#fb7185" },
 ];
 
 const skills = [
@@ -116,7 +116,7 @@ export default function App() {
         </nav>
         <div className="themes">
           {themes.map((th) => (
-            <button key={th.id} className={theme === th.id ? "theme-btn active" : "theme-btn"} onClick={() => setTheme(th.id)}>{th.label}</button>
+            <button key={th.id} title={th.label} aria-label={th.label + " theme"} className={theme === th.id ? "theme-dot active" : "theme-dot"} style={{ background: th.color }} onClick={() => setTheme(th.id)} />
           ))}
         </div>
       </header>

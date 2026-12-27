@@ -89,3 +89,7 @@ html[data-theme="light"] body{background:#faf7f0;color:#17141f}
 html[data-theme="ocean"] body{background:#04141f;color:#eaf7ff}
 html[data-theme="sunset"] body{background:#1a0e1c;color:#fff1f2}
 html[data-theme="midnight"] body{background:#0a0a0f;color:#f5f2ea}
+.themes{display:flex;gap:8px;align-items:center;padding:6px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface)}
+.theme-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);cursor:pointer;padding:0;transition:.18s}
+.theme-dot:hover{transform:scale(1.18)}
+.theme-dot.active{border-color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);transform:scale(1.12)}
