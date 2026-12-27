@@ -1,5 +1,19 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./App.css";
+
+const logoOverrides = {
+  amazon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+  amazonaws: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+  linkedin: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
+  code: "https://cdn.simpleicons.org/github",
+};
+const logo = (slug) => logoOverrides[slug] || `https://cdn.simpleicons.org/${slug}`;
+const themes = [
+  { id: "midnight", label: "🌙 Midnight" },
+  { id: "light", label: "☀️ Light" },
+  { id: "ocean", label: "🌊 Ocean" },
+  { id: "sunset", label: "🌇 Sunset" },
+];
 
 const skills = [
   { name: "Java", level: 95 }, { name: "Spring Boot", level: 92 },
@@ -71,7 +85,25 @@ const profiles = [
   { name: "GATE CS", detail: "98.5 percentile in 2022 · 97 percentile in 2021" },
 ];
 
+const skillIcons = {
+  "Java": "openjdk", "Spring Boot": "springboot", "Microservices": "amazonaws",
+  "System Design": "diagramsdotnet", "DSA": "leetcode", "AWS": "amazonaws",
+  "Kafka": "apachekafka", "Kubernetes": "kubernetes",
+  "PostgreSQL / YugabyteDB": "postgresql", "React / Next.js": "react",
+  "Node.js / Express": "nodedotjs", "Docker": "docker",
+};
+const profileIcons = {
+  "LeetCode": "leetcode", "CodeChef": "codechef", "Codeforces": "codeforces",
+  "GeeksforGeeks": "geeksforgeeks", "DSA": "leetcode",
+  "TCS CodeVita 2024": "tata", "GATE CS": "googlescholar",
+};
+
 export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme") || "midnight");
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
   return (
     <div className="page">
       <header className="nav">
@@ -82,6 +114,11 @@ export default function App() {
           <a href="#skills">⚡ Skills</a>
           <a href="#contact">✉️ Contact</a>
         </nav>
+        <div className="themes">
+          {themes.map((th) => (
+            <button key={th.id} className={theme === th.id ? "theme-btn active" : "theme-btn"} onClick={() => setTheme(th.id)}>{th.label}</button>
+          ))}
+        </div>
       </header>
 
       <main id="top">
@@ -98,9 +135,9 @@ export default function App() {
             <a className="btn" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
           <div className="stats">
-            <div><strong>🚀 Amazon</strong><span>Software Engineer</span></div>
-            <div><strong>🏆 2067</strong><span>LeetCode Knight</span></div>
-            <div><strong>🔥 Daily</strong><span>GitHub commits</span></div>
+            <div><strong><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
+            <div><strong><img className="logo-img" src={logo("leetcode")} alt="LeetCode" /> 2067</strong><span>LeetCode Knight</span></div>
+            <div><strong><img className="logo-img" src={logo("github")} alt="GitHub" /> Daily</strong><span>GitHub commits</span></div>
             <div><strong>🎓 9.01 CPI</strong><span>M.Tech CSE, IIT Patna</span></div>
           </div>
         </section>
@@ -109,7 +146,7 @@ export default function App() {
           <h2>Experience</h2>
           <article className="card">
             <div className="card-head">
-              <h3>Software Development Engineer — Amazon</h3>
+              <h3><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Software Development Engineer — Amazon</h3>
               <span>Apr 2025 – Present · Gurugram</span>
             </div>
             <p>
@@ -122,7 +159,7 @@ export default function App() {
           </article>
           <article className="card">
             <div className="card-head">
-              <h3>Senior Software Engineer — FYNDNA Tech Corp</h3>
+              <h3><img className="logo-img" src={logo("hdfcbank")} alt="HDFC Bank" /> Senior Software Engineer — FYNDNA Tech Corp</h3>
               <span>Jul 2024 – Mar 2025 · Pune</span>
             </div>
             <p>
@@ -187,7 +224,7 @@ export default function App() {
           <div className="bars">
             {skills.map((s) => (
               <div className="bar-row" key={s.name}>
-                <div className="bar-label"><span>{s.name}</span><span>{s.level}%</span></div>
+                <div className="bar-label"><span><img className="logo-img small" src={logo(skillIcons[s.name] || "code")} alt="" /> {s.name}</span><span>{s.level}%</span></div>
                 <div className="bar-track"><div className="bar-fill" style={{ width: s.level + "%" }} /></div>
               </div>
             ))}
@@ -196,7 +233,7 @@ export default function App() {
           <div className="grid">
             {profiles.map((p) => (
               <article className="card" key={p.name}>
-                <h3>{p.name}</h3>
+                <h3><img className="logo-img" src={logo(profileIcons[p.name] || "code")} alt={p.name} /> {p.name}</h3>
                 <p>{p.detail}</p>
               </article>
             ))}
@@ -207,7 +244,7 @@ export default function App() {
           <h2>Contact</h2>
           <p>Open to SDE2 opportunities and interesting backend/system-design conversations.</p>
           <div className="cta">
-            <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer"><img className="logo-img small" src={logo("linkedin")} alt="" /> LinkedIn</a>
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
             <a className="btn" href="https://dukaan-os-ochre.vercel.app/" target="_blank" rel="noreferrer">DukaanOS live</a>
           </div>
