@@ -21,7 +21,7 @@ const themes = [
 const skillGroups = [
   { title: "Languages", items: [["Java",95,"openjdk"],["C++",94,"cplusplus"],["Python",82,"python"],["JavaScript",84,"javascript"],["SQL",86,"postgresql"]] },
   { title: "Backend", items: [["Spring Boot",92,"springboot"],["Microservices",90,"diagramsdotnet"],["Kafka",82,"apachekafka"],["Node.js / Express",82,"nodedotjs"]] },
-  { title: "Cloud and DevOps", items: [["AWS",85,"aws"],["Docker",85,"docker"],["Kubernetes",80,"kubernetes"]] },
+  { title: "Cloud and DevOps", items: [["AWS",85,"amazonaws"],["Docker",85,"docker"],["Kubernetes",80,"kubernetes"]] },
   { title: "Data", items: [["PostgreSQL / YugabyteDB",86,"postgresql"],["MongoDB",80,"mongodb"],["Redis",78,"redis"]] },
   { title: "Frontend", items: [["React / Next.js",84,"react"],["TypeScript",82,"typescript"]] },
   { title: "Core", items: [["DSA",94,"leetcode"],["System Design",88,"diagramsdotnet"]] },
