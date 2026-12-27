@@ -26,7 +26,7 @@ Personal portfolio of **Krishna Kant Verma**, Software Development Engineer at A
 | DhandhaWala | SaaS for small shopkeepers and Instagram sellers - inventory, POS billing, udhaar/khata, orders and a shareable storefront, with AI integrations | Java 25, Spring Boot, Next.js, PostgreSQL, Docker, GitHub Actions | [Live demo](https://dhandhawala.vercel.app/) | [GitHub](https://github.com/krishna6431/DhandhaWala) |
 | CampusVue - College ERP | College ERP for students, faculty and administration, with registration and one-click demo login for all three roles | React, Express, MongoDB, Node.js | [Live demo](https://erp-campusvue.vercel.app) | [GitHub](https://github.com/krishna6431/CampusVue-College-ERP-System) |
 | Stop-N-Rest | Microservices-based hotel room booking system with search, booking and room management APIs | Java, Spring Boot, Microservices | - | [GitHub](https://github.com/krishna6431) |
-| Algorithm Visualizer | Step-by-step visualization of sorting and searching algorithms | React, JavaScript, Algorithms | - | [GitHub](https://github.com/krishna6431) |
+| Algorithm Visualizer | Step-by-step visualization of sorting, searching, graph and stack algorithms | React, JavaScript, Algorithms | [Live demo](https://algorithm-vizualizer.vercel.app) | [GitHub](https://github.com/krishna6431/Algo-Viz) |
 | Dynamic Knowledge Graph Alignment | M.Tech research at IIT Patna - GNN techniques for evolving knowledge graph alignment, F1 improved from 0.70 to 0.72 | PyTorch, GNN, GCN, Python | - | [GitHub](https://github.com/krishna6431) |
 
 ### CampusVue Demo Login

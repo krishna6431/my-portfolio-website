@@ -54,12 +54,12 @@ const projects = [
   },
   {
     name: "Algorithm Visualizer",
-    tag: "Interactive learning",
+    tag: "Interactive learning · Live demo",
     description:
-      "Visualizes sorting and searching algorithms step by step so the complexity trade-offs are visible, not just theoretical.",
+      "Visualizes sorting, searching, graph and stack algorithms step by step so the complexity trade-offs are visible, not just theoretical.",
     stack: ["React", "JavaScript", "Algorithms"],
-    live: "https://algo-viz-6jrv.vercel.app",
-    code: "https://github.com/krishna6431",
+    live: "https://algorithm-vizualizer.vercel.app",
+    code: "https://github.com/krishna6431/Algo-Viz",
   },
   {
     name: "CampusVue - College ERP",
