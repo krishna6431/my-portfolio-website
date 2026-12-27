@@ -134,6 +134,15 @@ export default function App() {
   };
   const [palette, setPalette] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
+  useEffect(() => {
+    const ids = ["top","experience","projects","skills","contact"];
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) setActiveSection(e.target.id); });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     console.log("%c$ whoami\nKrishna Kant Verma - SDE @ Amazon\nTry the terminal on the page: help", "color:#3fb950;font-family:monospace");
     const onKey = (e) => {
@@ -171,7 +180,7 @@ export default function App() {
 
       <nav className="side-slider" aria-label="Section navigation">
         {[["top","Home"],["experience","Experience"],["projects","Projects"],["skills","Skills"],["contact","Contact"]].map(([id,label])=>(
-          <a key={id} href={"#"+id} title={label} aria-label={label}><span className="side-dot" /><span className="side-label">{label}</span></a>
+          <a key={id} href={"#"+id} title={label} aria-label={label} className={activeSection===id ? "active" : ""}><span className="side-dot" /><span className="side-label">{label}</span></a>
         ))}
         <a href="/blog.html" title="Blog" aria-label="Blog"><span className="side-dot" /><span className="side-label">Blog</span></a>
         <a href="/play.html" title="Playground" aria-label="Playground"><span className="side-dot" /><span className="side-label">Playground</span></a>
