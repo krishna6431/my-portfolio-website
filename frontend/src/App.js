@@ -2,11 +2,18 @@ import React from "react";
 import "./App.css";
 
 const skills = [
-  "Java", "Spring Boot", "Microservices", "System Design",
-  "AWS", "Kafka", "Kubernetes", "Temporal",
-  "YugabyteDB", "PostgreSQL", "MongoDB", "MySQL",
-  "React", "Next.js", "Node.js", "Express",
-  "C++", "Python", "SQL", "Docker", "Dapr", "GCP",
+  { name: "Java", level: 95 }, { name: "Spring Boot", level: 92 },
+  { name: "Microservices", level: 90 }, { name: "System Design", level: 88 },
+  { name: "DSA", level: 94 }, { name: "AWS", level: 85 },
+  { name: "Kafka", level: 82 }, { name: "Kubernetes", level: 80 },
+  { name: "PostgreSQL / YugabyteDB", level: 86 }, { name: "React / Next.js", level: 84 },
+  { name: "Node.js / Express", level: 82 }, { name: "Docker", level: 85 },
+];
+const timeline = [
+  { year: "2025 – Present", icon: "🚀", title: "Software Development Engineer · Amazon", detail: "ShipTech Lifecycle Management, Deviation Management, Gurugram" },
+  { year: "2024 – 2025", icon: "🏦", title: "Senior Software Engineer · FYNDNA", detail: "HDFC Bank onboarding, Credit Card against FD flow, Pune" },
+  { year: "2022 – 2024", icon: "🎓", title: "M.Tech CSE · IIT Patna", detail: "CPI 9.01/10 · Graph Neural Network research" },
+  { year: "2018 – 2022", icon: "💻", title: "B.Tech CSE · AKTU Lucknow", detail: "CGPA 8.8/10 · Coding club head, GATE CS 98.5 percentile" },
 ];
 
 const projects = [
@@ -70,10 +77,10 @@ export default function App() {
       <header className="nav">
         <a className="logo" href="#top">KKV</a>
         <nav>
-          <a href="#experience">Experience</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
+          <a href="#experience">💼 Experience</a>
+          <a href="#projects">🛠️ Projects</a>
+          <a href="#skills">⚡ Skills</a>
+          <a href="#contact">✉️ Contact</a>
         </nav>
       </header>
 
@@ -91,10 +98,10 @@ export default function App() {
             <a className="btn" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
           <div className="stats">
-            <div><strong>Amazon</strong><span>Software Engineer</span></div>
-            <div><strong>2067</strong><span>LeetCode Knight</span></div>
-            <div><strong>Daily</strong><span>GitHub commits</span></div>
-            <div><strong>9.01 CPI</strong><span>M.Tech CSE, IIT Patna</span></div>
+            <div><strong>🚀 Amazon</strong><span>Software Engineer</span></div>
+            <div><strong>🏆 2067</strong><span>LeetCode Knight</span></div>
+            <div><strong>🔥 Daily</strong><span>GitHub commits</span></div>
+            <div><strong>🎓 9.01 CPI</strong><span>M.Tech CSE, IIT Patna</span></div>
           </div>
         </section>
 
@@ -139,6 +146,22 @@ export default function App() {
           </article>
         </section>
 
+        <section className="section">
+          <h2>Chronology</h2>
+          <div className="timeline">
+            {timeline.map((item) => (
+              <div className="tl-item" key={item.title}>
+                <div className="tl-dot">{item.icon}</div>
+                <div className="tl-body">
+                  <span className="tl-year">{item.year}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section id="projects" className="section">
           <h2>Projects</h2>
           <div className="grid">
@@ -161,9 +184,14 @@ export default function App() {
 
         <section id="skills" className="section">
           <h2>Skills</h2>
-          <ul className="chips big">
-            {skills.map((s) => <li key={s}>{s}</li>)}
-          </ul>
+          <div className="bars">
+            {skills.map((s) => (
+              <div className="bar-row" key={s.name}>
+                <div className="bar-label"><span>{s.name}</span><span>{s.level}%</span></div>
+                <div className="bar-track"><div className="bar-fill" style={{ width: s.level + "%" }} /></div>
+              </div>
+            ))}
+          </div>
           <h2 className="subhead">Coding profiles</h2>
           <div className="grid">
             {profiles.map((p) => (
