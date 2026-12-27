@@ -135,7 +135,7 @@ export default function App() {
   const [palette, setPalette] = useState(false);
   const [copied, setCopied] = useState(false);
   const [hirePopup, setHirePopup] = useState(false);
-  useEffect(()=>{ if(sessionStorage.getItem("hire-popup")) return; const tm=setTimeout(()=>setHirePopup(true),800); return ()=>clearTimeout(tm); },[]);
+  useEffect(()=>{ if(sessionStorage.getItem("hire-popup")) return; const tm=setTimeout(()=>setHirePopup(false),800); return ()=>clearTimeout(tm); },[]);
   const [activeSection, setActiveSection] = useState("top");
   useEffect(() => {
     const onScroll = () => {
@@ -377,6 +377,7 @@ $ ./contact --via linkedin`}</pre>
             <a className="btn" href="https://dukaan-os-ochre.vercel.app/" target="_blank" rel="noreferrer">DukaanOS live</a>
           </div>
         </section>
+      {!hirePopup && <button className="hire-fab" onClick={()=>setHirePopup(true)} aria-label="Connect">💬</button>}
       {hirePopup && <div className="hire-popup" role="dialog"><button className="hire-close" onClick={()=>{setHirePopup(false);sessionStorage.setItem("hire-popup","1")}} aria-label="Close">×</button><p className="hire-cmd">$ ./connect --open-to-conversations</p><h3>Building backend systems at Amazon</h3><p>Open to thoughtful conversations on senior backend roles, system design and product engineering.</p><div className="hire-actions"><a href="https://mail.google.com/mail/?view=cm&to=vermakrish921@gmail.com&su=Hello%20Krishna" target="_blank" rel="noreferrer">Email me</a><a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn message</a></div></div>}
       </main>
 
