@@ -169,9 +169,10 @@ export default function App() {
       </header>
 
       <nav className="side-slider" aria-label="Section navigation">
-        {[["top","Home"],["experience","Experience"],["projects","Projects"],["skills","Skills"],["notes","Blog"],["contact","Contact"]].map(([id,label])=>(
+        {[["top","Home"],["experience","Experience"],["projects","Projects"],["skills","Skills"],["contact","Contact"]].map(([id,label])=>(
           <a key={id} href={"#"+id} title={label} aria-label={label}><span className="side-dot" /><span className="side-label">{label}</span></a>
         ))}
+        <a href="/blog.html" title="Blog" aria-label="Blog"><span className="side-dot" /><span className="side-label">Blog</span></a>
         <a href="/play.html" title="Playground" aria-label="Playground"><span className="side-dot" /><span className="side-label">Playground</span></a>
       </nav>
       <main id="top">
@@ -329,16 +330,6 @@ $ ./contact --via linkedin`}</pre>
                 <p>{p.detail}</p>
                 {p.stats && <img loading="lazy" decoding="async" className="streak" src={p.stats} alt={p.name + " live stats"} />}
               </article>
-            ))}
-          </div>
-        </section>
-
-        <section id="notes" className="section">
-          <h2>Blog</h2>
-          <p className="muted">Writing on DSA, Spring, system design and algorithms - published from Notion.</p>
-          <div className="grid">
-            {[["My CP and DSA Journey","https://app.notion.com/p/080933dba6ad4a7199120fb5c11680f6"],["Spring Framework","https://app.notion.com/p/1220385707534c428954619f5a2a32b5"],["Low Level Design","https://app.notion.com/p/736553afafef4fea822064b698a0dc38"],["Algorithm Implementation","https://app.notion.com/p/2c7ef3ff916a46ff961e931302401f54"],["STL and Custom Data Structures","https://app.notion.com/p/efdf09befd93445a8c8aa16a4386cde2"],["Temporal Nexus","https://app.notion.com/p/17a8446027a180b4a815d9bbade7ef04"]].map(([title,url])=>(
-              <article className="card" key={title}><h3>{title}</h3><p><a href={url} target="_blank" rel="noreferrer">Read article</a></p></article>
             ))}
           </div>
         </section>
