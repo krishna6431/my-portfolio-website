@@ -173,13 +173,23 @@ export default function App() {
             <button className="btn" onClick={() => { navigator.clipboard.writeText("vermakrish921@gmail.com"); setCopied(true); }}>{copied ? "Copied" : "Copy email"}</button>
           </div>
           <img loading="lazy" decoding="async" className="hero-photo" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" />
-          <div className="socials">
-            <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img loading="lazy" decoding="async" src={logo("github")} alt="GitHub" /></a>
-            <a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img loading="lazy" decoding="async" src={logo("linkedin")} alt="LinkedIn" /></a>
-            <a href="https://leetcode.com/krishna6431" target="_blank" rel="noreferrer" aria-label="LeetCode"><img loading="lazy" decoding="async" src={logo("leetcode")} alt="LeetCode" /></a>
-            <a href="https://www.codechef.com/users/krishna6431" target="_blank" rel="noreferrer" aria-label="CodeChef"><img loading="lazy" decoding="async" src={logo("codechef")} alt="CodeChef" /></a>
-            <a href="https://codeforces.com/profile/krishna6431" target="_blank" rel="noreferrer" aria-label="Codeforces"><img loading="lazy" decoding="async" src={logo("codeforces")} alt="Codeforces" /></a>
-            <a href="https://x.com/krishna6431" target="_blank" rel="noreferrer" aria-label="X"><img loading="lazy" decoding="async" src={logo("x")} alt="X" /></a>
+          <div className="profile-groups">
+            <div>
+              <p className="profile-label">Coding profiles</p>
+              <div className="socials">
+                <a href="https://github.com/krishna6431" target="_blank" rel="noreferrer" aria-label="GitHub"><img loading="lazy" decoding="async" src={logo("github")} alt="GitHub" /></a>
+                <a href="https://leetcode.com/krishna6431" target="_blank" rel="noreferrer" aria-label="LeetCode"><img loading="lazy" decoding="async" src={logo("leetcode")} alt="LeetCode" /></a>
+                <a href="https://www.codechef.com/users/krishna6431" target="_blank" rel="noreferrer" aria-label="CodeChef"><img loading="lazy" decoding="async" src={logo("codechef")} alt="CodeChef" /></a>
+                <a href="https://codeforces.com/profile/krishna6431" target="_blank" rel="noreferrer" aria-label="Codeforces"><img loading="lazy" decoding="async" src={logo("codeforces")} alt="Codeforces" /></a>
+              </div>
+            </div>
+            <div>
+              <p className="profile-label">Social profiles</p>
+              <div className="socials">
+                <a href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer" aria-label="LinkedIn"><img loading="lazy" decoding="async" src={logo("linkedin")} alt="LinkedIn" /></a>
+                <a href="https://x.com/krishna6431" target="_blank" rel="noreferrer" aria-label="X"><img loading="lazy" decoding="async" src={logo("x")} alt="X" /></a>
+              </div>
+            </div>
           </div>
           <div className="terminal">
             <div className="terminal-head"><span className="dot red" /><span className="dot yellow" /><span className="dot green" /><span className="terminal-title">krishna@amazon: ~/portfolio</span></div>
