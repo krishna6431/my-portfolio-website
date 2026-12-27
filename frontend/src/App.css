@@ -287,3 +287,8 @@ img[alt="IIT Patna"]{height:26px!important;max-width:44px!important}
 .side-slider a:hover .side-label{opacity:1;color:var(--accent)}
 .side-dot{width:7px;height:7px}
 @media(max-width:900px){.side-label{display:none!important}.side-slider a:hover .side-label{display:block!important}}
+.side-slider{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(18px) saturate(160%);border-radius:999px;padding:16px 9px;gap:16px;right:12px;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.side-label{display:none!important}
+.side-slider a{position:relative}
+.side-slider a:active .side-label,.side-slider a:focus .side-label{display:block!important;position:absolute;right:26px;top:50%;transform:translateY(-50%);background:rgba(13,17,23,.9);border:1px solid var(--border);padding:5px 12px;border-radius:999px;font-size:12px;opacity:1;white-space:nowrap}
+.side-dot{width:9px;height:9px;background:rgba(255,255,255,.75)}
