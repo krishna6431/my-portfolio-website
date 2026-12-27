@@ -6,14 +6,17 @@ button.secondary{background:#21262d;color:#e6edf3;border:1px solid #30363d}
 input{width:100%;box-sizing:border-box;background:#010409;border:1px solid #30363d;border-radius:8px;padding:14px;color:#e6edf3;font:inherit;margin-top:12px}
 #target{color:#58a6ff;font-size:18px}.muted{color:#8b949e}.score{background:#010409;border:1px solid #3fb950;border-radius:12px;padding:18px;margin-top:16px;white-space:pre-wrap}
 .correct{color:#3fb950}.wrong{color:#f85149}
-</style></head><body>
+html{scroll-behavior:smooth}.card{scroll-margin-top:80px}nav a{border:1px solid #30363d;border-radius:999px;padding:7px 13px;text-decoration:none}nav a:hover{border-color:#3fb950}</style></head><body>
 <p><a href="/">← back to portfolio</a></p><h1>playground</h1><p class="muted">Typing test, DSA quiz and puzzles. Score card after every game.</p>
 
-<div class="card"><h2>Typing speed test</h2><pre id="target" style="background:#010409;border:1px solid #30363d;border-radius:12px;padding:18px;overflow-x:auto;white-space:pre">Click start, then type the code exactly.</pre><textarea id="typed" placeholder="Type code here" disabled autocomplete="off" rows="8" style="width:100%;box-sizing:border-box;background:#010409;border:1px solid #30363d;border-radius:8px;padding:14px;color:#e6edf3;font:inherit;margin-top:12px"></textarea><div id="live-stats" class="score">Live: 0 WPM - 100% accuracy - 0.0s</div><div id="type-score"></div><label>Duration: <select id="duration" style="background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:10px;font:inherit"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="60">60 sec</option></select></label> <button id="start">Start typing test</button></div>
+<nav style="position:sticky;top:0;background:#0d1117ee;backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid #30363d;z-index:10;display:flex;gap:10px;flex-wrap:wrap">
+<a href="#typing">Typing</a><a href="#quiz">DSA Quiz</a><a href="#puzzle">Puzzle</a><a href="#reaction">Reaction</a><a href="#memory-game">Memory</a><a href="#snake-game">Snake</a><a href="#binary">Binary Search</a>
+</nav>
+<div class="card" id="typing"><h2>Typing speed test</h2><pre id="target" style="background:#010409;border:1px solid #30363d;border-radius:12px;padding:18px;overflow-x:auto;white-space:pre">Click start, then type the code exactly.</pre><textarea id="typed" placeholder="Type code here" disabled autocomplete="off" rows="8" style="width:100%;box-sizing:border-box;background:#010409;border:1px solid #30363d;border-radius:8px;padding:14px;color:#e6edf3;font:inherit;margin-top:12px"></textarea><div id="live-stats" class="score">Live: 0 WPM - 100% accuracy - 0.0s</div><div id="type-score"></div><label>Duration: <select id="duration" style="background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:10px;font:inherit"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="60">60 sec</option></select></label> <button id="start">Start typing test</button></div>
 
-<div class="card"><h2>DSA quiz</h2><p class="muted" id="quiz-progress"></p><p id="quiz"></p><div id="options"></div><p id="quiz-result"></p><div id="quiz-score"></div><button id="next" class="secondary">Next question</button> <button id="restart-quiz" class="secondary">Restart quiz</button></div>
+<div class="card" id="quiz"><h2>DSA quiz</h2><p class="muted" id="quiz-progress"></p><p id="quiz"></p><div id="options"></div><p id="quiz-result"></p><div id="quiz-score"></div><button id="next" class="secondary">Next question</button> <button id="restart-quiz" class="secondary">Restart quiz</button></div>
 
-<div class="card"><h2>Number puzzle</h2><p id="puzzle"></p><input id="puzzle-answer" placeholder="Your answer" type="number"><p id="puzzle-result"></p><button id="check-puzzle">Check</button> <button id="new-puzzle" class="secondary">New puzzle</button></div>
+<div class="card" id="puzzle"><h2>Number puzzle</h2><p id="puzzle"></p><input id="puzzle-answer" placeholder="Your answer" type="number"><p id="puzzle-result"></p><button id="check-puzzle">Check</button> <button id="new-puzzle" class="secondary">New puzzle</button></div>
 
 <script>
 const sentences=[
@@ -81,9 +84,9 @@ document.getElementById("puzzle").textContent=text;document.getElementById("puzz
 document.getElementById("check-puzzle").onclick=()=>{puzzleTotal++;const v=Number(document.getElementById("puzzle-answer").value);if(v===puzzleAnswer)puzzleScore++;document.getElementById("puzzle-result").innerHTML=(v===puzzleAnswer?'<span class="correct">Correct</span>':'<span class="wrong">Wrong - answer is '+puzzleAnswer+"</span>")+"<br>Puzzle score: "+puzzleScore+" / "+puzzleTotal;};
 document.getElementById("new-puzzle").onclick=newPuzzle;newPuzzle();
 </script>
-<div class="card"><h2>Reaction test</h2><p id="reaction-text">Click start, wait for green, then click as fast as you can.</p><button id="reaction-btn">Start</button></div>
-<div class="card"><h2>Memory match</h2><p class="muted">Find all pairs. Moves: <span id="moves">0</span></p><div id="memory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div><button id="restart-memory" class="secondary">Restart memory</button></div>
-<div class="card"><h2>Snake</h2><p class="muted">Arrow keys or WASD. Score: <span id="snake-score">0</span></p><canvas id="snake" width="320" height="320" style="background:#010409;border:1px solid #30363d;border-radius:12px;max-width:100%"></canvas><br><button id="start-snake">Start snake</button></div>
+<div class="card" id="reaction"><h2>Reaction test</h2><p id="reaction-text">Click start, wait for green, then click as fast as you can.</p><button id="reaction-btn">Start</button></div>
+<div class="card" id="memory-game"><h2>Memory match</h2><p class="muted">Find all pairs. Moves: <span id="moves">0</span></p><div id="memory" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px"></div><button id="restart-memory" class="secondary">Restart memory</button></div>
+<div class="card" id="snake-game"><h2>Snake</h2><p class="muted">Arrow keys or WASD. Score: <span id="snake-score">0</span></p><canvas id="snake" width="320" height="320" style="background:#010409;border:1px solid #30363d;border-radius:12px;max-width:100%"></canvas><br><button id="start-snake">Start snake</button></div>
 <script>
 let reactionState="idle",reactionStart, reactionTimer;
 const rb=document.getElementById("reaction-btn"),rt=document.getElementById("reaction-text");
@@ -98,7 +101,7 @@ document.getElementById("start-snake").onclick=()=>{snake=[{x:10,y:10}];dir={x:1
 document.addEventListener("keydown",e=>{if(!snake)return;const k=e.key.toLowerCase();if(k==="arrowup"||k==="w")dir={x:0,y:-1};if(k==="arrowdown"||k==="s")dir={x:0,y:1};if(k==="arrowleft"||k==="a")dir={x:-1,y:0};if(k==="arrowright"||k==="d")dir={x:1,y:0};});
 </script>
 
-<div class="card"><h2>Binary search game</h2><p>I picked a number between 1 and 100. Guess it in minimum tries - binary search needs at most 7.</p><input id="guess" type="number" placeholder="Your guess"><p id="guess-result"></p><button id="check-guess">Guess</button> <button id="new-guess" class="secondary">New game</button></div>
+<div class="card" id="binary"><h2>Binary search game</h2><p>I picked a number between 1 and 100. Guess it in minimum tries - binary search needs at most 7.</p><input id="guess" type="number" placeholder="Your guess"><p id="guess-result"></p><button id="check-guess">Guess</button> <button id="new-guess" class="secondary">New game</button></div>
 <script>
 let secret=Math.floor(Math.random()*100)+1,tries=0;
 document.getElementById("check-guess").onclick=()=>{tries++;const g=Number(document.getElementById("guess").value);document.getElementById("guess-result").textContent=g===secret?"Correct in "+tries+" tries":g<secret?"Too low - tries "+tries:"Too high - tries "+tries;};
