@@ -21,7 +21,7 @@ const themes = [
 const skillGroups = [
   { title: "Languages", items: [["Java",95,"openjdk"],["C++",94,"cplusplus"],["Python",82,"python"],["JavaScript",84,"javascript"],["SQL",86,"postgresql"]] },
   { title: "Backend", items: [["Spring Boot",92,"springboot"],["Microservices",90,"diagramsdotnet"],["Kafka",82,"apachekafka"],["Node.js / Express",82,"nodedotjs"]] },
-  { title: "Cloud and DevOps", items: [["AWS",85,"amazonwebservices"],["Docker",85,"docker"],["Kubernetes",80,"kubernetes"]] },
+  { title: "Cloud and DevOps", items: [["AWS",85,"aws"],["Docker",85,"docker"],["Kubernetes",80,"kubernetes"]] },
   { title: "Data", items: [["PostgreSQL / YugabyteDB",86,"postgresql"],["MongoDB",80,"mongodb"],["Redis",78,"redis"]] },
   { title: "Frontend", items: [["React / Next.js",84,"react"],["TypeScript",82,"typescript"]] },
   { title: "Core", items: [["DSA",94,"leetcode"],["System Design",88,"diagramsdotnet"]] },
@@ -310,7 +310,6 @@ $ ./contact --via linkedin`}</pre>
                 {group.items.map(([name, level, icon]) => (
                   <div className="bar-row" key={name}>
                     <div className="bar-label"><span><img loading="lazy" decoding="async" className="logo-img small" src={logo(icon)} alt="" /> {name}</span><span className="ascii-bar">{asciiBar(level)} {level}%</span></div>
-                    <div className="bar-track"><div className="bar-fill" style={{ width: level + "%" }} /></div>
                   </div>
                 ))}
               </div>
