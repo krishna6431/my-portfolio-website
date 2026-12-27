@@ -359,7 +359,6 @@ $ ./contact --via linkedin`}</pre>
           </div>
         </div>
       )}
-      <div className="status-bar"><span>⎇ main</span><span>UTF-8</span><span>Java</span><span>Gurugram, India</span><span className="status-right">krishatiitp</span></div>
       <footer>Krishna Kant Verma · Software Engineer @ Amazon · Built with React, deployed on Vercel</footer>
     </div>
   );
