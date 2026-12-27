@@ -36,16 +36,18 @@ const qs=[
 ["Heap peek operation?","O(1)",["O(1)","O(log n)","O(n)","O(n log n)"]],
 ["Union-Find with path compression is almost?","O(1)",["O(n)","O(log n)","O(1)","O(n^2)"]]
 ];
-let qi=0,score=0,answered=false;
+let qi=0,score=0,answered=false;qs.sort(()=>Math.random()-0.5);
 function showQ(){answered=false;const q=qs[qi];document.getElementById("quiz-progress").textContent="Question "+(qi+1)+" of "+qs.length+" - Score "+score;document.getElementById("quiz").textContent=q[0];document.getElementById("quiz-result").textContent="";document.getElementById("options").innerHTML=q[2].map(o=>'<button class="secondary" onclick="answer(this,\''+o+'\')">'+o+"</button>").join("");}
 window.answer=(btn,o)=>{if(answered)return;answered=true;const correct=o===qs[qi][1];if(correct)score++;btn.style.background=correct?"#3fb950":"#f85149";btn.style.color="#0d1117";document.getElementById("quiz-result").innerHTML=correct?'<span class="correct">Correct</span>':'<span class="wrong">Wrong - answer is '+qs[qi][1]+"</span>";document.getElementById("quiz-progress").textContent="Question "+(qi+1)+" of "+qs.length+" - Score "+score;};
 document.getElementById("next").onclick=()=>{if(qi<qs.length-1){qi++;showQ();}else{const pct=Math.round(score/qs.length*100);document.getElementById("quiz-score").innerHTML='<div class="score">QUIZ SCORE CARD\nScore: '+score+" / "+qs.length+"\nPercentage: "+pct+"%\nGrade: "+(pct>=90?"Knight level":pct>=70?"Strong":pct>=50?"Good start":"Keep practising")+"</div>";}};
-document.getElementById("restart-quiz").onclick=()=>{qi=0;score=0;document.getElementById("quiz-score").innerHTML="";showQ();};showQ();
+document.getElementById("restart-quiz").onclick=()=>{qs.sort(()=>Math.random()-0.5);qi=0;score=0;document.getElementById("quiz-score").innerHTML="";showQ();};showQ();
 
 let puzzleAnswer=0,puzzleScore=0,puzzleTotal=0;
-function newPuzzle(){const kind=Math.floor(Math.random()*3);let text="";
+function newPuzzle(){const kind=Math.floor(Math.random()*6);let text="";
 if(kind===0){const a=2+Math.floor(Math.random()*9),b=a+Math.floor(Math.random()*8),c=b+Math.floor(Math.random()*8);puzzleAnswer=c+(c-b);text="Next number: "+a+", "+b+", "+c+", ?";}
 else if(kind===1){const a=2+Math.floor(Math.random()*6);puzzleAnswer=a*a*a;text="Cube of "+a+" = ?";}
+else if(kind===3){const a=2+Math.floor(Math.random()*8);puzzleAnswer=a*a;text="Square of "+a+" = ?";}
+else if(kind===4){const a=5+Math.floor(Math.random()*40),b=5+Math.floor(Math.random()*40);puzzleAnswer=a+b;text=a+" + "+b+" = ?";}
 else{const a=3+Math.floor(Math.random()*12),b=3+Math.floor(Math.random()*12);puzzleAnswer=a*b;text=a+" x "+b+" = ?";}
 document.getElementById("puzzle").textContent=text;document.getElementById("puzzle-answer").value="";document.getElementById("puzzle-result").textContent="Puzzle score: "+puzzleScore+" / "+puzzleTotal;}
 document.getElementById("check-puzzle").onclick=()=>{puzzleTotal++;const v=Number(document.getElementById("puzzle-answer").value);if(v===puzzleAnswer)puzzleScore++;document.getElementById("puzzle-result").innerHTML=(v===puzzleAnswer?'<span class="correct">Correct</span>':'<span class="wrong">Wrong - answer is '+puzzleAnswer+"</span>")+"<br>Puzzle score: "+puzzleScore+" / "+puzzleTotal;};
