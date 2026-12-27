@@ -99,6 +99,16 @@ const profileIcons = {
 };
 
 export default function App() {
+  const roles = ["Software Engineer @ Amazon", "LeetCode Knight 2067", "Building DukaanOS in public", "System Design + DSA daily"];
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [typed, setTyped] = useState("");
+  useEffect(() => {
+    const word = roles[roleIndex];
+    let i = 0;
+    const type = setInterval(() => { i += 1; setTyped(word.slice(0, i)); if (i >= word.length) clearInterval(type); }, 55);
+    const next = setTimeout(() => setRoleIndex((roleIndex + 1) % roles.length), 2600);
+    return () => { clearInterval(type); clearTimeout(next); };
+  }, [roleIndex]);
   const [theme, setTheme] = useState(() => localStorage.getItem("portfolio-theme-v2") || "midnight");
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -123,7 +133,7 @@ export default function App() {
 
       <main id="top">
         <section className="hero">
-          <p className="eyebrow">Software Engineer @ Amazon · IIT Patna</p>
+          <p className="eyebrow">{typed}<span className="cursor">|</span></p>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
             Backend engineer at Amazon. I design systems that stay reliable at scale, and I ship in public - DukaanOS, one meaningful commit every day.
@@ -140,6 +150,19 @@ export default function App() {
             <a href="https://www.codechef.com/users/krishna6431" target="_blank" rel="noreferrer" aria-label="CodeChef"><img loading="lazy" decoding="async" src={logo("codechef")} alt="CodeChef" /></a>
             <a href="https://codeforces.com/profile/krishna6431" target="_blank" rel="noreferrer" aria-label="Codeforces"><img loading="lazy" decoding="async" src={logo("codeforces")} alt="Codeforces" /></a>
             <a href="https://x.com/krishna6431" target="_blank" rel="noreferrer" aria-label="X"><img loading="lazy" decoding="async" src={logo("x")} alt="X" /></a>
+          </div>
+          <div className="terminal">
+            <div className="terminal-head"><span className="dot red" /><span className="dot yellow" /><span className="dot green" /><span className="terminal-title">krishna@amazon: ~/portfolio</span></div>
+            <pre>{`$ cat profile.json
+{
+  "name": "Krishna Kant Verma",
+  "role": "SDE @ Amazon (ShipTech)",
+  "education": "M.Tech CSE, IIT Patna",
+  "leetcode": "Knight, 2067",
+  "currently": "Building DukaanOS - daily commits",
+  "goal": "SDE2 at a top MNC"
+}
+$ ./hire-me --role SDE2`}</pre>
           </div>
           <div className="stats">
             <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
