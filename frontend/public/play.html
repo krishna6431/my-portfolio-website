@@ -9,14 +9,19 @@ input{width:100%;box-sizing:border-box;background:#010409;border:1px solid #3036
 </style></head><body>
 <p><a href="/">← back to portfolio</a></p><h1>playground</h1><p class="muted">Typing test, DSA quiz and puzzles. Score card after every game.</p>
 
-<div class="card"><h2>Typing speed test</h2><p id="target">Click start, then type the sentence exactly.</p><input id="typed" placeholder="Type here" disabled autocomplete="off"><div id="live-stats" class="score">Live: 0 WPM - 100% accuracy - 0.0s</div><div id="type-score"></div><button id="start">Start typing test</button></div>
+<div class="card"><h2>Typing speed test</h2><p id="target">Click start, then type the sentence exactly.</p><input id="typed" placeholder="Type here" disabled autocomplete="off"><div id="live-stats" class="score">Live: 0 WPM - 100% accuracy - 0.0s</div><div id="type-score"></div><label>Duration: <select id="duration" style="background:#21262d;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:10px;font:inherit"><option value="15">15 sec</option><option value="30" selected>30 sec</option><option value="60">60 sec</option></select></label> <button id="start">Start typing test</button></div>
 
 <div class="card"><h2>DSA quiz</h2><p class="muted" id="quiz-progress"></p><p id="quiz"></p><div id="options"></div><p id="quiz-result"></p><div id="quiz-score"></div><button id="next" class="secondary">Next question</button> <button id="restart-quiz" class="secondary">Restart quiz</button></div>
 
 <div class="card"><h2>Number puzzle</h2><p id="puzzle"></p><input id="puzzle-answer" placeholder="Your answer" type="number"><p id="puzzle-result"></p><button id="check-puzzle">Check</button> <button id="new-puzzle" class="secondary">New puzzle</button></div>
 
 <script>
-const sentences=["public static void main string args","binary search runs in logarithmic time","a hash map gives constant average lookup","spring boot makes microservices simple","always handle the edge cases first","recursion needs a base case","two pointers can solve sorted array problems","cache invalidation is famously hard"];
+const sentences=[
+"int binarySearch(int[] a, int target) { int lo = 0, hi = a.length - 1; while (lo <= hi) { int mid = lo + (hi - lo) / 2; if (a[mid] == target) return mid; else if (a[mid] < target) lo = mid + 1; else hi = mid - 1; } return -1; }",
+"void dfs(int node, boolean[] visited, List<List<Integer>> graph) { visited[node] = true; for (int next : graph.get(node)) { if (!visited[next]) dfs(next, visited, graph); } }",
+"int twoSum(int[] nums, int target) { Map<Integer, Integer> map = new HashMap<>(); for (int i = 0; i < nums.length; i++) { int need = target - nums[i]; if (map.containsKey(need)) return map.get(need); map.put(nums[i], i); } return -1; }",
+"void mergeSort(int[] a, int l, int r) { if (l >= r) return; int m = (l + r) / 2; mergeSort(a, l, m); mergeSort(a, m + 1, r); merge(a, l, m, r); }"
+];
 let startTime,current="",errors=0;
 const typedEl=document.getElementById("typed");
 document.getElementById("start").onclick=()=>{current=sentences[Math.floor(Math.random()*sentences.length)];document.getElementById("target").textContent=current;typedEl.value="";typedEl.disabled=false;typedEl.focus();startTime=Date.now();errors=0;document.getElementById("type-score").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("type-score").innerHTML="";};
@@ -68,5 +73,12 @@ function drawSnake(){ctx.fillStyle="#010409";ctx.fillRect(0,0,320,320);ctx.fillS
 function stepSnake(){const head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(head.x<0||head.y<0||head.x>=20||head.y>=20||snake.some(s=>s.x===head.x&&s.y===head.y)){clearInterval(snakeTimer);alert("Game over. Score "+scoreSnake);return;}snake.unshift(head);if(head.x===food.x&&head.y===food.y){scoreSnake++;document.getElementById("snake-score").textContent=scoreSnake;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)};}else snake.pop();drawSnake();}
 document.getElementById("start-snake").onclick=()=>{snake=[{x:10,y:10}];dir={x:1,y:0};food={x:15,y:10};scoreSnake=0;document.getElementById("snake-score").textContent=0;clearInterval(snakeTimer);snakeTimer=setInterval(stepSnake,130);drawSnake();};
 document.addEventListener("keydown",e=>{if(!snake)return;const k=e.key.toLowerCase();if(k==="arrowup"||k==="w")dir={x:0,y:-1};if(k==="arrowdown"||k==="s")dir={x:0,y:1};if(k==="arrowleft"||k==="a")dir={x:-1,y:0};if(k==="arrowright"||k==="d")dir={x:1,y:0};});
+</script>
+
+<div class="card"><h2>Binary search game</h2><p>I picked a number between 1 and 100. Guess it in minimum tries - binary search needs at most 7.</p><input id="guess" type="number" placeholder="Your guess"><p id="guess-result"></p><button id="check-guess">Guess</button> <button id="new-guess" class="secondary">New game</button></div>
+<script>
+let secret=Math.floor(Math.random()*100)+1,tries=0;
+document.getElementById("check-guess").onclick=()=>{tries++;const g=Number(document.getElementById("guess").value);document.getElementById("guess-result").textContent=g===secret?"Correct in "+tries+" tries":g<secret?"Too low - tries "+tries:"Too high - tries "+tries;};
+document.getElementById("new-guess").onclick=()=>{secret=Math.floor(Math.random()*100)+1;tries=0;document.getElementById("guess-result").textContent="New number picked";document.getElementById("guess").value="";};
 </script>
 </body></html>
