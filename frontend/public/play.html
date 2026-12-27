@@ -9,7 +9,7 @@ input{width:100%;box-sizing:border-box;background:#010409;border:1px solid #3036
 </style></head><body>
 <p><a href="/">← back to portfolio</a></p><h1>playground</h1><p class="muted">Typing test, DSA quiz and puzzles. Score card after every game.</p>
 
-<div class="card"><h2>Typing speed test</h2><p id="target">Click start, then type the sentence exactly.</p><input id="typed" placeholder="Type here" disabled autocomplete="off"><div id="type-score"></div><button id="start">Start typing test</button></div>
+<div class="card"><h2>Typing speed test</h2><p id="target">Click start, then type the sentence exactly.</p><input id="typed" placeholder="Type here" disabled autocomplete="off"><div id="live-stats" class="score">Live: 0 WPM - 100% accuracy - 0.0s</div><div id="type-score"></div><button id="start">Start typing test</button></div>
 
 <div class="card"><h2>DSA quiz</h2><p class="muted" id="quiz-progress"></p><p id="quiz"></p><div id="options"></div><p id="quiz-result"></p><div id="quiz-score"></div><button id="next" class="secondary">Next question</button> <button id="restart-quiz" class="secondary">Restart quiz</button></div>
 
@@ -20,7 +20,7 @@ const sentences=["public static void main string args","binary search runs in lo
 let startTime,current="",errors=0;
 const typedEl=document.getElementById("typed");
 document.getElementById("start").onclick=()=>{current=sentences[Math.floor(Math.random()*sentences.length)];document.getElementById("target").textContent=current;typedEl.value="";typedEl.disabled=false;typedEl.focus();startTime=Date.now();errors=0;document.getElementById("type-score").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("type-score").innerHTML="";};
-typedEl.addEventListener("input",e=>{const v=e.target.value;document.getElementById("target").style.color=current.startsWith(v)?"#58a6ff":"#f85149";if(v.trim()===current){const s=(Date.now()-startTime)/1000;const words=current.split(" ").length;const wpm=Math.round(words/s*60);const acc=100;const grade=wpm>=60?"Excellent":wpm>=40?"Great":wpm>=25?"Good":"Keep practising";document.getElementById("type-score").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("type-score").innerHTML='<div class="score">SCORE CARD\nTime: '+s.toFixed(1)+'s\nSpeed: '+wpm+' WPM\nAccuracy: '+acc+'%\nGrade: '+grade+'</div>';e.target.disabled=true;}});
+typedEl.addEventListener("input",e=>{const v=e.target.value;const elapsed=(Date.now()-startTime)/1000;const liveWpm=elapsed>0?Math.round((v.trim().split(/\s+/).filter(Boolean).length/elapsed)*60):0;let correctChars=0;for(let i=0;i<v.length;i++)if(v[i]===current[i])correctChars++;const liveAcc=v.length?Math.round(correctChars/v.length*100):100;document.getElementById("live-stats").textContent="Live: "+liveWpm+" WPM - "+liveAcc+"% accuracy - "+elapsed.toFixed(1)+"s";document.getElementById("target").style.color=current.startsWith(v)?"#58a6ff":"#f85149";if(v.trim()===current){const s=(Date.now()-startTime)/1000;const words=current.split(" ").length;const wpm=Math.round(words/s*60);const acc=100;const grade=wpm>=60?"Excellent":wpm>=40?"Great":wpm>=25?"Good":"Keep practising";document.getElementById("type-score").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("type-score").innerHTML='<div class="score">SCORE CARD\nTime: '+s.toFixed(1)+'s\nSpeed: '+wpm+' WPM\nAccuracy: '+acc+'%\nGrade: '+grade+'</div>';e.target.disabled=true;}});
 
 const qs=[
 ["Binary search on a sorted array?","O(log n)",["O(n)","O(log n)","O(n log n)","O(1)"]],
