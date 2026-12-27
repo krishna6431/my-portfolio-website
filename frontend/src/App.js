@@ -136,12 +136,12 @@ export default function App() {
   const [copied, setCopied] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
   useEffect(() => {
-    const ids = ["top","experience","projects","skills","contact"];
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { if (e.isIntersecting) setActiveSection(e.target.id); });
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
-    return () => observer.disconnect();
+    const onScroll = () => {
+      const ids = ["contact","skills","projects","experience","top"];
+      for (const id of ids) { const el=document.getElementById(id); if(el && el.getBoundingClientRect().top <= window.innerHeight*0.45){ setActiveSection(id); break; } }
+    };
+    onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
     console.log("%c$ whoami\nKrishna Kant Verma - SDE @ Amazon\nTry the terminal on the page: help", "color:#3fb950;font-family:monospace");
