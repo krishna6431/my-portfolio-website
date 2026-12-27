@@ -362,6 +362,24 @@ m0n1o2p B.Tech CSE @ AKTU, CGPA 8.8 (2018 - 2022)`}</pre></div>
 }`}</pre></div>
         </section>
 
+        <section className="section">
+          <h2>API playground</h2>
+          <div className="terminal"><pre id="api-output">{`GET https://dukaanos-backend-qnjz.onrender.com/api/health
+Click the button to call it live.`}</pre></div>
+          <button className="btn primary" style={{marginTop:16}} onClick={async () => { const el = document.getElementById("api-output"); el.textContent = "Calling API..."; try { const r = await fetch("https://dukaanos-backend-qnjz.onrender.com/api/health"); el.textContent = JSON.stringify(await r.json(), null, 2); } catch (e) { el.textContent = "Backend waking up, try again in a minute."; } }}>Call DukaanOS health API</button>
+          <h2 className="subhead">Code I write</h2>
+          <div className="terminal"><pre>{`// Money is never a float
+public record BillLine(String sku, String name, long pricePaise, int qty) {
+    public long totalPaise() { return pricePaise * qty; }
+}
+
+// Atomic stock adjustment - no overselling
+products.compute(sku, (k, p) -> {
+    if (p.stock() + delta < 0) throw new InsufficientStockException(sku);
+    return p.withStock(p.stock() + delta);
+});`}</pre></div>
+        </section>
+
         <section id="contact" className="section contact">
           <h2>Let us build something great</h2>
           <p>Open to senior backend engineering opportunities and conversations on system design and product engineering. Fastest reply on LinkedIn.</p>
