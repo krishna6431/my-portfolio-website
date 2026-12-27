@@ -272,3 +272,10 @@ img[alt="IIT Patna"]{height:26px!important;max-width:44px!important}
 .grid .card .streak{height:280px!important}
 .grid .card{padding:20px}
 .grid .card .streak{width:calc(100% + 40px)!important;max-width:none;margin:14px -20px -20px;border-radius:0 0 14px 14px}
+.side-slider{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:14px;background:rgba(13,17,23,.72);border:1px solid var(--border);border-radius:999px;padding:14px 10px;backdrop-filter:blur(12px)}
+.side-slider a{display:flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;justify-content:flex-end}
+.side-dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none;transition:.2s}
+.side-slider a:hover .side-dot{background:var(--accent);transform:scale(1.5)}
+.side-label{display:none;font-size:12px;color:var(--text);background:var(--card);border:1px solid var(--border);padding:4px 10px;border-radius:999px}
+.side-slider a:hover .side-label{display:block}
+@media(max-width:700px){.side-slider{right:8px;padding:10px 7px;gap:11px}}

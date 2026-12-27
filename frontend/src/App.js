@@ -168,6 +168,12 @@ export default function App() {
         </div>
       </header>
 
+      <nav className="side-slider" aria-label="Section navigation">
+        {[["top","Home"],["experience","Experience"],["projects","Projects"],["skills","Skills"],["contact","Contact"]].map(([id,label])=>(
+          <a key={id} href={"#"+id} title={label} aria-label={label}><span className="side-dot" /><span className="side-label">{label}</span></a>
+        ))}
+        <a href="/play.html" title="Playground" aria-label="Playground"><span className="side-dot" /><span className="side-label">Playground</span></a>
+      </nav>
       <main id="top">
         <section className="hero">
           <p className="eyebrow">{typed}<span className="cursor">|</span></p>
