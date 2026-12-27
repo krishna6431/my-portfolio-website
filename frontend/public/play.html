@@ -16,7 +16,7 @@ html{scroll-behavior:smooth}.card{scroll-margin-top:80px}nav a{border:1px solid 
 
 <div class="card" id="quiz"><h2>DSA quiz</h2><p class="muted" id="quiz-progress"></p><p id="quiz"></p><div id="options"></div><p id="quiz-result"></p><div id="quiz-score"></div><button id="next" class="secondary">Next question</button> <button id="restart-quiz" class="secondary">Restart quiz</button></div>
 
-<div class="card" id="puzzle"><h2>Number puzzle</h2><p id="puzzle"></p><input id="puzzle-answer" placeholder="Your answer" type="number"><p id="puzzle-result"></p><button id="check-puzzle">Check</button> <button id="new-puzzle" class="secondary">New puzzle</button></div>
+<div class="card" id="puzzle-card"><h2>Number puzzle</h2><p id="puzzle-question" style="font-size:22px;font-weight:700"></p><input id="puzzle-answer" placeholder="Your answer" type="number"><p id="puzzle-result"></p><button id="check-puzzle">Check</button> <button id="new-puzzle" class="secondary">New puzzle</button></div>
 
 <script>
 const sentences=[
@@ -54,7 +54,7 @@ document.getElementById("start").onclick=()=>{const lang=document.getElementById
 typedEl.addEventListener("input",e=>{const v=e.target.value;const elapsed=(Date.now()-startTime)/1000;const liveWpm=elapsed>0?Math.round((v.trim().split(/\s+/).filter(Boolean).length/elapsed)*60):0;let correctChars=0;for(let i=0;i<v.length;i++)if(v[i]===current[i])correctChars++;const liveAcc=v.length?Math.round(correctChars/v.length*100):100;document.getElementById("live-stats").textContent="Live: "+liveWpm+" WPM - "+liveAcc+"% accuracy - "+elapsed.toFixed(1)+"s";document.getElementById("target").style.color=current.startsWith(v)?"#58a6ff":"#f85149";if(v.trim()===current){const s=(Date.now()-startTime)/1000;const words=current.split(" ").length;const wpm=Math.round(words/s*60);const acc=100;const grade=wpm>=60?"Excellent":wpm>=40?"Great":wpm>=25?"Good":"Keep practising";document.getElementById("type-score").scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("type-score").innerHTML='<div class="score">SCORE CARD\nTime: '+s.toFixed(1)+'s\nSpeed: '+wpm+' WPM\nAccuracy: '+acc+'%\nGrade: '+grade+'</div>';e.target.disabled=true;}});
 
 const qs=[
-["Binary search on a sorted array?","O(log n)",["O(n)","O(log n)","O(n log n)","O(1)"]],
+["Time complexity of binary search on a sorted array?","O(log n)",["O(n)","O(log n)","O(n log n)","O(1)"]],
 ["HashMap average lookup?","O(1)",["O(1)","O(log n)","O(n)","O(n log n)"]],
 ["Merge sort time?","O(n log n)",["O(n)","O(n log n)","O(n^2)","O(log n)"]],
 ["Nested loop n x n?","O(n^2)",["O(n)","O(2^n)","O(n^2)","O(n log n)"]],
@@ -80,7 +80,7 @@ else if(kind===1){const a=2+Math.floor(Math.random()*6);puzzleAnswer=a*a*a;text=
 else if(kind===3){const a=2+Math.floor(Math.random()*8);puzzleAnswer=a*a;text="Square of "+a+" = ?";}
 else if(kind===4){const a=5+Math.floor(Math.random()*40),b=5+Math.floor(Math.random()*40);puzzleAnswer=a+b;text=a+" + "+b+" = ?";}
 else{const a=3+Math.floor(Math.random()*12),b=3+Math.floor(Math.random()*12);puzzleAnswer=a*b;text=a+" x "+b+" = ?";}
-document.getElementById("puzzle").textContent=text;document.getElementById("puzzle-answer").value="";document.getElementById("puzzle-result").textContent="Puzzle score: "+puzzleScore+" / "+puzzleTotal;}
+document.getElementById("puzzle-question").textContent=text;document.getElementById("puzzle-answer").value="";document.getElementById("puzzle-result").textContent="Puzzle score: "+puzzleScore+" / "+puzzleTotal;}
 document.getElementById("check-puzzle").onclick=()=>{puzzleTotal++;const v=Number(document.getElementById("puzzle-answer").value);if(v===puzzleAnswer)puzzleScore++;document.getElementById("puzzle-result").innerHTML=(v===puzzleAnswer?'<span class="correct">Correct</span>':'<span class="wrong">Wrong - answer is '+puzzleAnswer+"</span>")+"<br>Puzzle score: "+puzzleScore+" / "+puzzleTotal;};
 document.getElementById("new-puzzle").onclick=newPuzzle;newPuzzle();
 </script>
