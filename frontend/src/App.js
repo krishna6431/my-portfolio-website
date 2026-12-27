@@ -126,11 +126,10 @@ export default function App() {
           <p className="eyebrow">Software Engineer @ Amazon · IIT Patna</p>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
-            I build backend systems that scale and products people actually use.
-            Currently shipping DukaanOS in public - one meaningful commit every day.
+            Backend engineer at Amazon. I design systems that stay reliable at scale, and I ship in public - DukaanOS, one meaningful commit every day.
           </p>
           <div className="cta">
-            <a className="btn primary" href="#projects">View projects</a>
+            <a className="btn primary" href="#projects">See my work</a>
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
             <a className="btn" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer">LinkedIn</a>
           </div>
@@ -143,7 +142,7 @@ export default function App() {
         </section>
 
         <section id="experience" className="section">
-          <h2>Experience</h2>
+          <h2>Where I have worked</h2>
           <article className="card">
             <div className="card-head">
               <h3><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Software Development Engineer - Amazon</h3>
@@ -184,7 +183,7 @@ export default function App() {
         </section>
 
         <section className="section">
-          <h2>Chronology</h2>
+          <h2>The journey so far</h2>
           <div className="timeline">
             {timeline.map((item) => (
               <div className="tl-item" key={item.title}>
@@ -200,7 +199,7 @@ export default function App() {
         </section>
 
         <section id="projects" className="section">
-          <h2>Projects</h2>
+          <h2>Things I have built</h2>
           <div className="grid">
             {projects.map((p) => (
               <article className="card project" key={p.name}>
@@ -220,7 +219,7 @@ export default function App() {
         </section>
 
         <section id="skills" className="section">
-          <h2>Skills</h2>
+          <h2>What I bring to the table</h2>
           <div className="bars">
             {skills.map((s) => (
               <div className="bar-row" key={s.name}>
@@ -229,7 +228,7 @@ export default function App() {
               </div>
             ))}
           </div>
-          <h2 className="subhead">Coding profiles</h2>
+          <h2 className="subhead">Proof of problem solving</h2>
           <div className="grid">
             {profiles.map((p) => (
               <article className="card" key={p.name}>
@@ -241,8 +240,8 @@ export default function App() {
         </section>
 
         <section id="contact" className="section contact">
-          <h2>Contact</h2>
-          <p>Open to SDE2 opportunities and interesting backend/system-design conversations.</p>
+          <h2>Let us build something great</h2>
+          <p>Open to SDE2 roles and good conversations on backend systems, system design and building products. Fastest reply on LinkedIn.</p>
           <div className="cta">
             <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer"><img className="logo-img small" src={logo("linkedin")} alt="" /> LinkedIn</a>
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
