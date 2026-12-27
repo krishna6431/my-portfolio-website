@@ -257,3 +257,5 @@ body{padding-bottom:34px}
   .stats{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+img[alt="IIT Patna"]{border-radius:50%!important;width:34px!important;height:34px!important;object-fit:cover;padding:0!important}
+.tl-dot img[src*="IITP"]{border-radius:50%;width:36px;height:36px;object-fit:cover;padding:0}
