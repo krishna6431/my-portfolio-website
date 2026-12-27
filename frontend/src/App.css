@@ -93,3 +93,21 @@ html[data-theme="midnight"] body{background:#0a0a0f;color:#f5f2ea}
 .theme-dot{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);cursor:pointer;padding:0;transition:.18s}
 .theme-dot:hover{transform:scale(1.18)}
 .theme-dot.active{border-color:var(--text);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent);transform:scale(1.12)}
+/* Glassy look */
+body{background:
+ radial-gradient(820px 520px at 12% -4%,color-mix(in srgb,var(--accent) 34%,transparent),transparent 62%),
+ radial-gradient(860px 560px at 92% 4%,color-mix(in srgb,var(--accent2) 30%,transparent),transparent 62%),
+ radial-gradient(720px 520px at 50% 62%,color-mix(in srgb,var(--accent3,#a78bfa) 20%,transparent),transparent 62%),
+ var(--bg);background-attachment:fixed}
+.card,.bars,.contact,.themes,.eyebrow,.stats{
+ background:color-mix(in srgb,var(--surface) 58%,transparent);
+ backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+ border:1px solid color-mix(in srgb,var(--text) 16%,transparent);
+ box-shadow:0 22px 55px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.stats{border-radius:24px;padding:6px 24px}
+.btn{background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn.primary{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 88%,transparent),color-mix(in srgb,var(--accent2) 88%,transparent))}
+.chips li{background:color-mix(in srgb,var(--bg) 42%,transparent);backdrop-filter:blur(10px)}
+.tl-dot{background:color-mix(in srgb,var(--surface) 62%,transparent);backdrop-filter:blur(14px)}
+.nav{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(20px) saturate(160%)}
+html[data-theme="light"] .card,html[data-theme="light"] .bars,html[data-theme="light"] .contact,html[data-theme="light"] .stats{background:rgba(255,255,255,.55);box-shadow:0 22px 55px rgba(80,60,20,.14),inset 0 1px 0 rgba(255,255,255,.8)}
