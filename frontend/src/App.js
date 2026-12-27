@@ -18,14 +18,15 @@ const themes = [
   { id: "onedark", label: "One Dark", color: "#61afef" },
 ];
 
-const skills = [
-  { name: "Java", level: 95 }, { name: "Spring Boot", level: 92 },
-  { name: "Microservices", level: 90 }, { name: "System Design", level: 88 },
-  { name: "DSA", level: 94 }, { name: "AWS", level: 85 },
-  { name: "Kafka", level: 82 }, { name: "Kubernetes", level: 80 },
-  { name: "PostgreSQL / YugabyteDB", level: 86 }, { name: "React / Next.js", level: 84 },
-  { name: "Node.js / Express", level: 82 }, { name: "Docker", level: 85 },
+const skillGroups = [
+  { title: "Languages", items: [["Java",95,"openjdk"],["C++",94,"cplusplus"],["Python",82,"python"],["JavaScript",84,"javascript"],["SQL",86,"postgresql"]] },
+  { title: "Backend", items: [["Spring Boot",92,"springboot"],["Microservices",90,"diagramsdotnet"],["Kafka",82,"apachekafka"],["Node.js / Express",82,"nodedotjs"]] },
+  { title: "Cloud and DevOps", items: [["AWS",85,"amazonwebservices"],["Docker",85,"docker"],["Kubernetes",80,"kubernetes"]] },
+  { title: "Data", items: [["PostgreSQL / YugabyteDB",86,"postgresql"],["MongoDB",80,"mongodb"],["Redis",78,"redis"]] },
+  { title: "Frontend", items: [["React / Next.js",84,"react"],["TypeScript",82,"typescript"]] },
+  { title: "Core", items: [["DSA",94,"leetcode"],["System Design",88,"diagramsdotnet"]] },
 ];
+const asciiBar = (level) => "[" + "█".repeat(Math.round(level/10)) + "░".repeat(10-Math.round(level/10)) + "]";
 const timeline = [
   { year: "2025 – Present", icon: "amazon", title: "Software Development Engineer · Amazon", detail: "ShipTech Lifecycle Management, Deviation Management, Gurugram" },
   { year: "2024 – 2025", icon: "hdfcbank", title: "Senior Software Engineer · FYNDNA", detail: "HDFC Bank onboarding, Credit Card against FD flow, Pune" },
@@ -303,10 +304,15 @@ $ ./contact --via linkedin`}</pre>
         <section id="skills" className="section">
           <h2>What I bring to the table</h2>
           <div className="bars">
-            {skills.map((s) => (
-              <div className="bar-row" key={s.name}>
-                <div className="bar-label"><span><img loading="lazy" decoding="async" className="logo-img small" src={logo(skillIcons[s.name] || "code")} alt="" /> {s.name}</span><span>{s.level}%</span></div>
-                <div className="bar-track"><div className="bar-fill" style={{ width: s.level + "%" }} /></div>
+            {skillGroups.map((group) => (
+              <div key={group.title} className="skill-group">
+                <h3 className="skill-group-title">$ {group.title}</h3>
+                {group.items.map(([name, level, icon]) => (
+                  <div className="bar-row" key={name}>
+                    <div className="bar-label"><span><img loading="lazy" decoding="async" className="logo-img small" src={logo(icon)} alt="" /> {name}</span><span className="ascii-bar">{asciiBar(level)} {level}%</span></div>
+                    <div className="bar-track"><div className="bar-fill" style={{ width: level + "%" }} /></div>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
