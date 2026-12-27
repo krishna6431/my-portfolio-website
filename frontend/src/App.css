@@ -111,3 +111,9 @@ body{background:
 .tl-dot{background:color-mix(in srgb,var(--surface) 62%,transparent);backdrop-filter:blur(14px)}
 .nav{background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(20px) saturate(160%)}
 html[data-theme="light"] .card,html[data-theme="light"] .bars,html[data-theme="light"] .contact,html[data-theme="light"] .stats{background:rgba(255,255,255,.55);box-shadow:0 22px 55px rgba(80,60,20,.14),inset 0 1px 0 rgba(255,255,255,.8)}
+/* Professional fonts: Fraunces display, Inter body, JetBrains Mono accents */
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,.logo,.stats strong,.project:first-child h3{font-family:"Fraunces",Georgia,serif}
+.eyebrow,.tag,.tl-year,.bar-label span:last-child,.card-head span{font-family:"JetBrains Mono",ui-monospace,monospace}
+h3{letter-spacing:-.01em}
+p{letter-spacing:.002em}
