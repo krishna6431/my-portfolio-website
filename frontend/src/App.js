@@ -252,12 +252,12 @@ $ ./contact --via linkedin`}</pre>
               <h3>Education</h3>
             </div>
             <div className="edu-block">
-              <div className="card-head"><h3>M.Tech - IIT Patna</h3><span>2022 - 2024</span></div>
+              <div className="card-head"><h3><img loading="lazy" decoding="async" className="logo-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/IITP-Full.png/250px-IITP-Full.png" alt="IIT Patna" /> M.Tech - IIT Patna</h3><span>2022 - 2024</span></div>
               <p>Computer Science and Engineering. CPI 9.01/10.</p>
             </div>
             <div className="edu-block">
-              <div className="card-head"><h3>B.Tech - AKTU Lucknow</h3><span>2018 - 2022</span></div>
-              <p>Computer Science and Engineering, Dr. APJ Abdul Kalam Technical University. CGPA 8.8/10.</p>
+              <div className="card-head"><h3><img loading="lazy" decoding="async" className="logo-img" src="https://www.iert.ac.in/favicon.ico" alt="IERT Prayagraj" /> B.Tech - IERT Prayagraj</h3><span>2018 - 2022</span></div>
+              <p>Computer Science and Engineering, Institute of Engineering and Rural Technology, Prayagraj. CGPA 8.8/10.</p>
             </div>
           </article>
         </section>
