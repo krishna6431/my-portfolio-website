@@ -28,7 +28,7 @@ const timeline = [
   { year: "2025 – Present", icon: "amazon", title: "Software Development Engineer · Amazon", detail: "ShipTech Lifecycle Management, Deviation Management, Gurugram" },
   { year: "2024 – 2025", icon: "hdfcbank", title: "Senior Software Engineer · FYNDNA", detail: "HDFC Bank onboarding, Credit Card against FD flow, Pune" },
   { year: "2022 – 2024", icon: "googlescholar", title: "M.Tech CSE · IIT Patna", detail: "CPI 9.01/10 · Graph Neural Network research" },
-  { year: "2018 – 2022", icon: "leetcode", title: "B.Tech CSE · AKTU Lucknow", detail: "CGPA 8.8/10 · Coding club head, GATE CS 98.5 percentile" },
+  { year: "2018 – 2022", icon: "leetcode", title: "B.Tech CSE · IERT Prayagraj", detail: "CGPA 8.8/10 · Coding club head, GATE CS 98.5 percentile" },
 ];
 
 const projects = [
