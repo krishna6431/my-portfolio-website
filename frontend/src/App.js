@@ -305,22 +305,10 @@ $ ./contact --via linkedin`}</pre>
         <section className="section">
           <h2>GitHub activity</h2>
           <img loading="lazy" decoding="async" className="streak" src="https://streak-stats.demolab.com?user=krishna6431&theme=dark&hide_border=true" alt="GitHub streak" />
-          <h2 className="subhead">Recent engineering work</h2>
-          <div className="grid">
-            {["Added POS billing flow","Added Docker and CI deployment setup","Made database connection optional at startup","Fixed auth service wiring for deployment","Rebuilt portfolio in developer terminal style"].map(c => (
-              <article className="card" key={c}><p className="tag">DukaanOS / portfolio</p><h3>{c}</h3></article>
-            ))}
-          </div>
           <h2 className="subhead">Achievements wall</h2>
           <div className="grid">
             {["GATE CS 98.5 percentile (2022)","TCS CodeVita rank 112 / 409 (2024)","Hacktoberfest selected twice","HackerRank DSA Intermediate","Google Kickstart + Meta HackerCup","MHRD appreciation letter"].map(a => (
               <article className="card" key={a}><h3>🏅 {a}</h3></article>
-            ))}
-          </div>
-          <h2 className="subhead">Notes I am learning from</h2>
-          <div className="grid">
-            {["Caching: cache-aside vs write-through, TTL and invalidation","Transactions and isolation levels, with overselling as the example","Replication, consistency models and CAP trade-offs","Money as integer paise, never float - from DukaanOS billing"].map(n => (
-              <article className="card" key={n}><p className="tag">System design</p><h3>{n}</h3></article>
             ))}
           </div>
         </section>
