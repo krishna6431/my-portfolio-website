@@ -58,7 +58,7 @@ const projects = [
     code: "https://github.com/krishna6431",
   },
   {
-    name: "CampusVue — College ERP",
+    name: "CampusVue - College ERP",
     tag: "Full-stack",
     description:
       "MERN-based college ERP simplifying academic and administrative management for students, staff and administration.",
@@ -127,7 +127,7 @@ export default function App() {
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
             I build backend systems that scale and products people actually use.
-            Currently shipping DukaanOS in public — one meaningful commit every day.
+            Currently shipping DukaanOS in public - one meaningful commit every day.
           </p>
           <div className="cta">
             <a className="btn primary" href="#projects">View projects</a>
@@ -146,7 +146,7 @@ export default function App() {
           <h2>Experience</h2>
           <article className="card">
             <div className="card-head">
-              <h3><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Software Development Engineer — Amazon</h3>
+              <h3><img className="logo-img" src={logo("amazon")} alt="Amazon" /> Software Development Engineer - Amazon</h3>
               <span>Apr 2025 – Present · Gurugram</span>
             </div>
             <p>
@@ -159,7 +159,7 @@ export default function App() {
           </article>
           <article className="card">
             <div className="card-head">
-              <h3><img className="logo-img" src={logo("hdfcbank")} alt="HDFC Bank" /> Senior Software Engineer — FYNDNA Tech Corp</h3>
+              <h3><img className="logo-img" src={logo("hdfcbank")} alt="HDFC Bank" /> Senior Software Engineer - FYNDNA Tech Corp</h3>
               <span>Jul 2024 – Mar 2025 · Pune</span>
             </div>
             <p>

@@ -41,7 +41,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(5
 /* Sections: numbered editorial headers */
 .section{padding:76px 0 0;scroll-margin-top:96px}
 h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(36px,5.5vw,56px);letter-spacing:-.02em;margin:0 0 36px}
-h2::before{content:"— ";color:var(--accent)}
+h2::before{content:"- ";color:var(--accent)}
 .subhead{margin-top:64px}
 /* Experience: clean rows with hover accent */
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:30px;margin-bottom:14px;transition:.22s}
@@ -50,7 +50,7 @@ h2::before{content:"— ";color:var(--accent)}
 .card p{color:var(--muted);line-height:1.75;margin:0;font-size:16.5px}
 .card-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:baseline}
 .card-head span{color:var(--accent);font-weight:800;font-size:14px;white-space:nowrap}
-/* Projects: bento — featured spans full width, rest two-up */
+/* Projects: bento - featured spans full width, rest two-up */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .project{margin-bottom:0;display:flex;flex-direction:column;min-height:260px}
 .project:first-child{grid-column:1/-1;background:linear-gradient(120deg,var(--surface2),var(--surface));border-color:var(--accent);padding:40px}
