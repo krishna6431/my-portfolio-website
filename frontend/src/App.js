@@ -33,7 +33,7 @@ const timeline = [
 const projects = [
   {
     name: "DukaanOS",
-    tag: "Featured · Building in public",
+    tag: "Featured project",
     description:
       "SaaS for small shopkeepers and Instagram sellers: inventory, POS billing, udhaar/khata, orders and a shareable storefront, with AI integrations. Java Spring Boot backend, Next.js frontend, deployed with CI on every push.",
     stack: ["Java 25", "Spring Boot", "Next.js", "PostgreSQL", "Docker", "GitHub Actions"],
@@ -99,7 +99,7 @@ const profileIcons = {
 };
 
 export default function App() {
-  const roles = ["Software Engineer @ Amazon", "LeetCode Knight 2067", "Building DukaanOS in public", "System Design + DSA daily"];
+  const roles = ["Software Engineer @ Amazon", "LeetCode Knight 2067", "Building DukaanOS", "Backend Systems and System Design"];
   const [roleIndex, setRoleIndex] = useState(0);
   const [typed, setTyped] = useState("");
   useEffect(() => {
@@ -120,7 +120,7 @@ export default function App() {
       projects: "DukaanOS (live), Stop-N-Rest, CampusVue, Knowledge Graph GNN",
       skills: "Java, Spring Boot, AWS, Kafka, Kubernetes, System Design, DSA",
       contact: "Fastest reply on LinkedIn: linkedin.com/in/krishna6431",
-      dukaanos: "Live at dukaan-os-ochre.vercel.app - daily commits in public",
+      dukaanos: "Live at dukaan-os-ochre.vercel.app",
     };
     if (cmd === "clear") setTermLines([]);
     else setTermLines([...termLines, "$ " + cmd, replies[cmd] || "command not found - try 'help'"]);
@@ -165,7 +165,7 @@ export default function App() {
           <div className="hero-top"><img loading="lazy" decoding="async" className="avatar" src="https://github.com/krishna6431.png" alt="Krishna Kant Verma" /><span className={"status-dot " + dukaanStatus} /> DukaanOS backend: {dukaanStatus}</div>
           <h1>Krishna Kant Verma</h1>
           <p className="hero-sub">
-            Backend engineer at Amazon. I design systems that stay reliable at scale, and I ship in public - DukaanOS, one meaningful commit every day.
+            Backend engineer at Amazon. I design and build systems that stay reliable at scale, with a focus on microservices, system design and product engineering.
           </p>
           <div className="cta">
             <a className="btn primary" href="#projects">See my work</a>
@@ -190,17 +190,16 @@ export default function App() {
   "role": "SDE @ Amazon (ShipTech)",
   "education": "M.Tech CSE, IIT Patna",
   "leetcode": "Knight, 2067",
-  "currently": "Building DukaanOS - daily commits",
-  "goal": "SDE2 at a top MNC"
+  "focus": "Microservices, System Design, Product Engineering"
 }
-$ ./hire-me --role SDE2`}</pre>
+$ ./contact --via linkedin`}</pre>
             <div className="term-output">{termLines.map((line, i) => <div key={i}>{line}</div>)}</div>
             <div className="term-input-row"><span>$</span><input value={termInput} onChange={(e) => setTermInput(e.target.value)} onKeyDown={runCommand} placeholder="try: help" aria-label="Terminal command" /></div>
           </div>
           <div className="stats">
             <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("amazon")} alt="Amazon" /> Amazon</strong><span>Software Engineer</span></div>
             <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("leetcode")} alt="LeetCode" /> 2067</strong><span>LeetCode Knight</span></div>
-            <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("github")} alt="GitHub" /> Daily</strong><span>GitHub commits</span></div>
+            <div><strong><img loading="lazy" decoding="async" className="logo-img" src={logo("github")} alt="GitHub" /> Open Source</strong><span>Projects on GitHub</span></div>
             <div><strong>🎓 9.01</strong><span>CPI, M.Tech CSE IIT Patna</span></div>
           </div>
         </section>
@@ -304,9 +303,9 @@ $ ./hire-me --role SDE2`}</pre>
         </section>
 
         <section className="section">
-          <h2>Daily commit streak</h2>
+          <h2>GitHub activity</h2>
           <img loading="lazy" decoding="async" className="streak" src="https://streak-stats.demolab.com?user=krishna6431&theme=dark&hide_border=true" alt="GitHub streak" />
-          <h2 className="subhead">Build in public log</h2>
+          <h2 className="subhead">Recent engineering work</h2>
           <div className="grid">
             {["Added POS billing flow","Added Docker and CI deployment setup","Made database connection optional at startup","Fixed auth service wiring for deployment","Rebuilt portfolio in developer terminal style"].map(c => (
               <article className="card" key={c}><p className="tag">DukaanOS / portfolio</p><h3>{c}</h3></article>
@@ -328,7 +327,7 @@ $ ./hire-me --role SDE2`}</pre>
 
         <section id="contact" className="section contact">
           <h2>Let us build something great</h2>
-          <p>Open to SDE2 roles and good conversations on backend systems, system design and building products. Fastest reply on LinkedIn.</p>
+          <p>Open to senior backend engineering opportunities and conversations on system design and product engineering. Fastest reply on LinkedIn.</p>
           <div className="cta">
             <a className="btn primary" href="https://www.linkedin.com/in/krishna6431" target="_blank" rel="noreferrer"><img loading="lazy" decoding="async" className="logo-img small" src={logo("linkedin")} alt="" /> LinkedIn</a>
             <a className="btn" href="https://github.com/krishna6431" target="_blank" rel="noreferrer">GitHub</a>
